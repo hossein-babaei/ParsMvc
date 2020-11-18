@@ -1,0 +1,51 @@
+﻿@{
+    var param = (int)ViewData["pageId"];
+}
+    <ul class="uk-nav-default uk-nav-parent-icon" uk-nav>
+        <li>
+            <a class="uk-text-center">
+                @{
+                    var date = PersianDateTime.Now.ToString("yyyy/MM/dd");
+                    <span class="tanha sm" dir="ltr">@date - <span class="main-clock"></span></span>
+                }
+            </a>
+        </li>
+        <li>
+            <a asp-action="Index" asp-controller="Admin"><i class="uk-margin-left fas fa-tachometer-alt"></i>داشبورد</a>
+        </li>
+        <li @if (param == 3) { <text> class="active" </text> }>
+            <a asp-action="Blog" asp-controller="Admin"><i class="uk-margin-left fas fa-blog"></i>بلاگ</a>
+        </li>
+        <li @if (param == 4) { <text> class="active" </text> }>
+            <a asp-action="Tag" asp-controller="Admin"><i class="uk-margin-left fas fa-tags"></i>تگ ها</a>
+        </li>
+        <li @if (param == 5) { <text> class="active" </text> }>
+            <a asp-action="Comment" asp-controller="Admin"><i class="uk-margin-left fas fa-comment"></i>نظرات</a>
+        </li>
+        <li @if (param == 6) { <text> class="active" </text> }>
+            <a asp-action="Contact" asp-controller="Admin"><i class="uk-margin-left fas fa-phone"></i>تماس ها</a>
+        </li>
+        <li @if (param == 7) { <text> class="active" </text> }>
+            <a asp-action="Faq" asp-controller="Admin"><i class="uk-margin-left fas fa-question"></i>سؤالات متداول</a>
+        </li>
+        <li @if (param == 10) { <text> class="active" </text> }>
+            <a asp-action="Gallery" asp-controller="Admin"><i class="uk-margin-left fas fa-images"></i>گالری تصاویر</a>
+        </li>
+        <li class="uk-parent @if (param == 1 || param == 2) { <text>uk-open</text> }">
+            <a><i class="uk-margin-left fas fa-cubes"></i>خدمات</a>
+            <ul class="uk-nav-sub">
+                <li @if (param == 1) { <text> class="active" </text> }><a asp-action="Service" asp-controller="Admin">مدیریت خدمات</a></li>
+                <li @if (param == 2) { <text> class="active" </text> }><a asp-action="Attribute" asp-controller="Admin">مدیریت ویژگی ها</a></li>
+            </ul>
+        </li>
+        <li class="uk-parent @if (param == 8 || param == 9) { <text>uk-open</text> }">
+            <a><i class="uk-margin-left fas fa-handshake"></i>نمونه کار</a>
+            <ul class="uk-nav-sub">
+                <li @if (param == 8) { <text> class="active" </text> }><a asp-action="SampleType" asp-controller="Admin">دسته بندی</a></li>
+                <li @if (param == 9) { <text> class="active" </text> }><a asp-action="Samples" asp-controller="Admin">مدیریت نمونه کارها</a></li>
+            </ul>
+        </li>
+        <li>
+            <a asp-action="Config" asp-controller="Admin"><i class="uk-margin-left fas fa-cogs"></i>پیکر بندی سایت</a>
+        </li>
+    </ul>

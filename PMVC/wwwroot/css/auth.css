@@ -1,0 +1,164 @@
+﻿@import url(font.min.css);
+
+.uk-logo {
+    max-width: 210px;
+}
+
+.yekan {
+    font-family: iranyekan-fanum;
+}
+
+.pre {
+    white-space: pre-line
+}
+
+.xs {
+    font-size: 0.775rem
+}
+
+.sm {
+    font-size: 0.875rem;
+}
+
+.md {
+    font-size: 1rem;
+}
+
+.lg {
+    font-size: 1.15rem;
+}
+
+html {
+    background: -moz-radial-gradient(center, ellipse cover, #7014e8 0%, #7014e8 35%, #502ce0 89%, #502ce0 100%); /* ff3.6+ */
+    background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, #7014e8), color-stop(35%, #7014e8), color-stop(89%, #502ce0), color-stop(100%, #502ce0)); /* safari4+,chrome */
+    background: -webkit-radial-gradient(center, ellipse cover, #7014e8 0%, #7014e8 35%, #502ce0 89%, #502ce0 100%); /* safari5.1+,chrome10+ */
+    background: -o-radial-gradient(center, ellipse cover, #7014e8 0%, #7014e8 35%, #502ce0 89%, #502ce0 100%); /* opera 11.10+ */
+    background: -ms-radial-gradient(center, ellipse cover, #7014e8 0%, #7014e8 35%, #502ce0 89%, #502ce0 100%); /* ie10+ */
+    background: radial-gradient(ellipse at center, #7014e8 0%, #7014e8 35%, #502ce0 89%, #502ce0 100%); /* w3c */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7014e8', endColorstr='#502ce0',GradientType=1 ); /* ie6-9 */
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    position: relative
+}
+
+#logo {
+    width: 100%;
+    display: block;
+    position: absolute;
+    top: 35px;
+    z-index: 1000
+}
+
+    #logo img {
+        max-width: 210px
+    }
+
+.form-content {
+    height: 100vh;
+    background: url('../icon/section-background.svg') 50% no-repeat;
+}
+
+    .form-content > div {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100%;
+        position: relative
+    }
+
+    .form-content .uk-input {
+        background: rgba(255, 255, 255, 0.25) !important
+    }
+
+    .form-content input::placeholder{
+        text-align: right;
+    }
+
+    .form-content h3 {
+        color: #fff;
+        text-align: justify
+    }
+
+    .form-content p, .form-content span {
+        color: #e5e5e5;
+        text-align:justify
+    }
+
+    .tab a{
+        color: #e5e5e5;
+        padding: 0 5px 10px 5px;
+        display: inline-block;
+        border-bottom: 2px solid #bbb
+    }
+
+        .tab a:hover, .tab a.active {
+            color: #fff;
+            text-decoration: none;
+            border-color: #fff;
+        }
+
+        .form-attachment{
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #bbb
+        }
+
+@media(min-width: 1100px) {
+    .image-container {
+        width: 390px;
+        padding: 0 80px;
+        background: rgba(255, 255, 255, 0.15);
+        min-height: 100vh
+    }
+}
+
+@media(max-width: 1100px) {
+    .image-container {
+        width: 360px;
+        padding: 0 20px;
+        background: rgba(255, 255, 255, 0.15);
+        min-height: 100vh
+    }
+}
+
+@media(min-width:960px) {
+    #logo > a {
+        padding-right: 80px
+    }
+
+    .image-container > div {
+        top: 50%;
+        -webkit-transform: translateY(-50%);
+        -moz-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+        transform: translateY(-50%);
+    }
+
+    .form-content > div > div {
+        max-width: 370px;
+        padding: 80px
+    }
+}
+
+@media(max-width:960px) {
+    #logo {
+        text-align: center
+    }
+
+        #logo > a {
+            padding-right: 0
+        }
+
+    .form-content > div > div {
+        padding: 120px 35px 35px 35px
+    }
+
+    .form-content h3 {
+        font-size: 1.4rem
+    }
+
+    .form-content .sm {
+        font-size: 0.775rem;
+    }
+}

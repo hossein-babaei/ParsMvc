@@ -1,0 +1,130 @@
+﻿@model Blog
+@inject Helpers.ILinkTools _linkTools
+
+@{
+    var m = new Comment();
+    ViewData["BlogId"] = Model.Id;
+    var date = new PersianDateTime(Model.Date);
+    string shortUrl = ViewData["ShortLink"].ToString();
+    string encodedTitle = _linkTools.EncodePersianLink(Model.Title.ToLower());
+    if (User.Identity.IsAuthenticated)
+    {
+        ViewData["CommentCount"] = Model.Comment.Where(a => a.UserId.Equals(ViewBag.userId) && a.IsConfirmed).Count();
+        ViewData["InProgressCommentCount"] = Model.Comment.Where(a => a.UserId.Equals(ViewBag.userId) && !a.IsConfirmed).Count();
+    }
+}
+@section Meta{
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="@Model.MetaDesc" />
+    <title>@Model.Title</title>
+    <link rel="canonical" href="https://parsmvc.ir/blog/@Model.Id/@encodedTitle" />
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="@Model.Title" />
+    <meta property="og:description" content="@Model.MetaDesc">
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://parsmvc.ir" />
+    <meta property="og:image" content="https://parsmvc.ir/img/blog/@Model.Image" />
+    <meta property="og:site_name" content="پارس ام وی سی">
+    @foreach (var item in Model.BlogPostTags)
+    {
+        <meta property="article:tag" content="@item.Tag.Name">
+    }
+}
+@section Links{
+    <link href="~/css/share-btn.min.css" rel="stylesheet" asp-append-version="true" />
+}
+@section Scripts{
+    <script src="~/js/blog-detail.min.js" asp-append-version="true"></script>
+    <script defer src="~/lib/uikit/js/components/lightbox.min.js"></script>
+}
+<div class="pg-head uk-light">
+    <div class="uk-flex uk-flex-center">
+        <h2 class="uk-text-bold">جزئیات بلاگ</h2>
+    </div>
+    <ul class="uk-breadcrumb uk-position-absolute">
+        <li><a asp-action="index" asp-controller="home"><span data-uk-icon="icon:home; ratio:0.9"></span>خانه</a></li>
+        <li><a asp-action="blog" asp-controller="home">بلاگ</a></li>
+        <li><span>مشاهده جزئیات</span></li>
+    </ul>
+    <div id="particles"></div>
+</div>
+<div class="uk-container uk-container-xsmall uk-margin-medium-top uk-margin-medium-bottom">
+    <div class="uk-card uk-card-default blog-detail uk-margin-medium-bottom uk-border-rounded uk-overflow-hidden uk-box-shadow-large">
+        <div class="uk-card-media-top uk-position-relative">
+            <img class="uk-width-1-1" src="https://parsmvc.ir/img/blog/@Model.Image" alt="@Model.Description" title="@Model.Title" />
+            <div class="card-date uk-position-large uk-position-bottom-right uk-border-rounded uk-text-center">
+                <span class="uk-display-block xl">@date.Day</span>
+                <span class="uk-display-block lg">@date.GetLongMonthName</span>
+            </div>
+
+            <div id="header-share-btn">
+                <a href="#share-section" data-uk-icon="icon: social; ratio: 1.5" data-uk-scroll="offset: 150"></a>
+            </div>
+
+        </div>
+        <div class="uk-card-body">
+            <div class="tags uk-grid-small uk-child-width-auto" data-uk-grid>
+                @foreach (var item in Model.BlogPostTags)
+                {
+                    var title = _linkTools.EncodePersianLink(item.Tag.Name.Trim());
+                    <div>
+                        <a class="uk-border-rounded" asp-action="BlogTags" asp-controller="Home" asp-route-id="@item.Tag.UniqueName" asp-route-title="@title" target="_blank">@item.Tag.Name</a>
+                    </div>
+                }
+            </div>
+            <h1 class="uk-h3 uk-heading-divider uk-text-bold">@Model.Title</h1>
+            <div id="blog-raw">@Html.Raw(Model.Text)</div>
+            <hr />
+            <div id="share-section" class="uk-grid-small uk-child-width-1-1" data-uk-grid>
+                <div>
+                    <p class="sm">نوشته شده توسط: <a asp-action="Index" asp-controller="Profile" asp-route-id="@Model.Writer.UserName">@Model.Writer.Firstname @Model.Writer.Lastname</a></p>
+                </div>
+                <div>
+                    <div class="uk-flex uk-flex-center uk-margin-medium-top">
+                        <div class="btn_wrap">
+                            <span>اشتراک گذاری</span>
+                            <div class="btn_cnt">
+                                <a href="https://wa.me?text=@shortUrl" target="blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+                                <a href="https://twitter.com/intent/tweet?url=@shortUrl" target="blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                                <a href="mailto:info@example.com?&subject=&body=@shortUrl" target="blank"><i class="fas fa-envelope"></i></a>
+                                <a href="https://www.linkedin.com/shareArticle?url=@shortUrl&mini=true&source=@System.Net.WebUtility.UrlEncode("https://parsmvc.ir")" target="blank"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="uk-margin-medium-top">
+                        <h5 class="uk-text-center uk-h6">در صورتی که نیاز به لینک کوتاه این مطلب دارید می توانید ورودی متن زیر دریافت نمائید.</h5>
+                        <div class="uk-grid-small" data-uk-grid>
+                            <div class="uk-width-expand"><input id="share-url-input" class="uk-input uk-border-rounded uk-form-small" value="@System.Net.WebUtility.UrlDecode(shortUrl)" readonly dir="ltr" /></div>
+                            <div class="uk-width-auto"><button class="uk-button uk-button-default uk-button-small uk-border-rounded" onclick="copyToClipboard()">کپی لینک</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="uk-card uk-card-default blog-comment uk-margin-medium-bottom uk-border-rounded uk-overflow-hidden uk-box-shadow-large">
+        <div class="uk-card-body">
+            <partial name="_PostComment" model="m" view-data="ViewData" />
+        </div>
+    </div>
+    <div class="uk-card uk-card-default blog-comments uk-border-rounded uk-overflow-hidden uk-box-shadow-large">
+        <div id="comments" class="uk-card-body">
+            <div class="uk-text-center">
+                <button onclick="getComments(@Model.Id)" type="button" class="uk-button uk-button-default uk-button-large uk-border-pill">مشاهده دیدگاه ها <span class="uk-margin-small-right">(@Model.Comment.Where(a => a.IsConfirmed).Count())</span></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="warn-modal" class="uk-flex-top" data-uk-modal>
+    <div class="uk-modal-dialog uk-modal-body uk-text-center uk-margin-auto-vertical">
+        <h3>متأسفانه شما کاربر سایت نیستید.</h3>
+        <p class="uk-text-primary uk-text-bold">برای رأی دادن شما باید در سایت عضویت داشته باشید. اگر قبلا این کار را انجام داده اید، میتوانید دکمه ورود را کلیک کنید</p>
+        <div class="uk-modal-footer uk-text-center">
+            <a class="uk-button uk-button-primary uk-border-rounded" asp-area="Identity" asp-page="/Account/Register">عضویت</a>
+            <a class="uk-button uk-button-secondary uk-border-rounded" asp-area="Identity" asp-page="/Account/Login">ورود</a>
+        </div>
+    </div>
+</div>
+<div id="replay-modal" data-uk-modal="bg-close: false; esc-close: false"></div>

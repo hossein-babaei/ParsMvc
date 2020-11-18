@@ -1,0 +1,23 @@
+﻿@page
+@model PMVC.Areas.Identity.Pages.Account.RegisterSuccessModel
+@{
+    ViewData["Page"] = "Register success";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+@section Meta{
+    <meta name="robots" content="nofollow, noindex" />
+    <title>حساب کاربری شما با موفقیت ثبت شد</title>
+}
+<div class="uk-padding uk-text-center uk-light">
+    <i uk-icon="icon:check; ratio:5.5"></i>
+</div>
+<div>
+    <h3>
+        ثبت اطلاعات حساب کاربری شما با موفقیت انجام شد.
+    </h3>
+</div>
+<ul class="uk-list uk-list-divider uk-margin-medium-top uk-light" style="text-align:justify">
+    <li>یک ایمیل حاوی توضیحات لازم و دکمه ای دارای لینک منحصر به فرد برای شما؛ به آدرس ایمیلی که هنگام ثبت نام وارد کرده اید، ارسال شد.</li>
+    <li>این امر موجب امنیت بیشتر در سایت و همچنین حقوق کاربران سایت می باشد. پس از کلیک بر روی لینک فعالسازی در ایمیل خود می توانید وارد سایت شوید.</li>
+    <li>اگر ایمیل ارسالی از طرف ما را در صندوق دریافتی های ایمیلتان (Inbox) مشاهده نمی کنید، احتمالا در پوشه هرزنامه ها (Spam) میتوانید ان را پیدا کنید.</li>
+</ul>

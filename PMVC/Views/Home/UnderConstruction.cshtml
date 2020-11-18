@@ -1,0 +1,81 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <!--[if lt IE 9]>
+    <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+    <title>این صفحه در حال ساخت است...</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="theme-color" content="#66CBFF" />
+    <meta name="msapplication-navbutton-color" content="#66CBFF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script src="~/lib/under-construction/js/jquery-1.8.3.min.js"></script>
+    <script src="~/lib/under-construction/js/preloader.js"></script>
+    <link href="~/lib/under-construction/css/materialize.min.css" rel="stylesheet" />
+    <link href="~/lib/under-construction/css/style.min.css" rel="stylesheet" asp-append-version="true" />
+    <link href='https://fonts.googleapis.com/css?family=Finger+Paint' rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="~/lib/under-construction/js/css_browser_selector.js"></script>
+    <script src="~/lib/under-construction/js/plax.js"></script>
+    <script src="~/lib/under-construction/js/jquery.spritely-0.6.1.js"></script>
+    <script src="~/lib/under-construction/js/jquery-animate-css-rotate-scale.js"></script>
+    <script src="~/lib/under-construction/js/script.js"></script>
+    <meta name="robots" content="noindex, nofollow" />
+</head>
+<body>
+
+    <div class="fixed-action-btn">
+        <a class="btn-floating btn-large green pulse">
+            <i class="large material-icons">contact_phone</i>
+        </a>
+        <ul>
+            <li><a class="btn-floating blue tooltipped" data-position="right" data-tooltip="خـانه" asp-action="Index" asp-controller="Home"><i class="material-icons">home</i></a></li>
+            <li><a class="btn-floating green tooltipped" data-position="right" data-tooltip="تماس با مدیر" href="tel:+989108897900"><i class="material-icons">call</i></a></li>
+            <li><a class="btn-floating red tooltipped" data-position="right" data-tooltip="ارسال پیغام" asp-action="Contact" asp-controller="Home"><i class="material-icons">message</i></a></li>
+        </ul>
+    </div>
+
+    <div id="indicator"></div>
+
+    <div class="wrapper">
+        <div class="sky init">
+            <div id="clouds" class="clouds init"> </div>
+        </div>
+
+        <div class="convas init">
+            <div id="mountain" class="mountain"></div>
+            <div class="ground"></div>
+            <div class="holder">
+                <div class="rocks"></div>
+                <div class="work-sign"></div>
+                <div class="text-sign">
+                    <div class="text font" dir="rtl">
+
+                        این صفحه در حال ساخت است...
+
+                    </div>
+                </div>
+                <div class="init hole">
+                    <div class="sweat"></div>
+                    <div class="worker swing "></div>
+                    <div class="ground-bottom">
+                        <div class="cleaner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="~/lib/under-construction/js/materialize.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.fixed-action-btn').floatingActionButton();
+            $('.tooltipped').tooltip();
+        });
+    </script>
+</body>
+</html>

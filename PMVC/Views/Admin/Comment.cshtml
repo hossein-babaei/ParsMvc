@@ -1,0 +1,133 @@
+﻿@model Comment
+@using X.PagedList
+@using X.PagedList.Mvc.Core
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["pageId"] = 5;
+    int i = 1;
+    int p = Convert.ToInt32(HttpContextAccessor.HttpContext.Request.Query["pageNumber"]);
+    if (p > 1)
+    {
+        i = (10 * p) - (10 - 1);
+    }
+    ViewData["Title"] = "مدیریت نظر ها";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var data = ViewBag.data as IPagedList<PMVC.Models.ViewModels.CommentAdminVM>;
+}
+@section Links{
+    <link href="~/css/pagedlist.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function showDetail(id) {
+            $('#preloader').fadeIn();
+            $.post('/admin/comment-detail', { 'id': id }, function (r) {
+                $('#detail-modal').html(r);
+                UIkit.modal('#detail-modal').show();
+            }, 'html').then(function () {
+                $('#preloader').fadeOut();
+            });
+        }
+        function sendMsg(userId, email) {
+            var modal = $('#message-modal');
+            modal.find('#send-sms-btn').attr('href', '/message/send-sms/' + userId);
+            modal.find('#send-email-btn').attr('href', '/message/send-email/' + email);
+            modal.find('#send-local-message').attr('href', '/message/index/' + userId);
+            UIkit.modal(modal).show();
+        }
+        function remove(id) {
+            $('#delete-modal input').val(id);
+            UIkit.modal('#delete-modal').show();
+        }
+    </script>
+}
+<div class="uk-grid-collapse uk-child-width-1-1@s uk-margin-bottom" uk-grid>
+    <div class="uk-width-auto@m">
+        <ul class="uk-breadcrumb">
+            <li><a asp-action="Index" asp-controller="Admin">داشبورد</a></li>
+            <li><span>@ViewData["Title"]</span></li>
+        </ul>
+    </div>
+    <div class="uk-width-expand@m uk-flex uk-flex-left"></div>
+</div>
+<div id="append" class="box">
+    <div class="uk-overflow-auto">
+        <table class="uk-table uk-table-hover uk-table-divider uk-table-small uk-table-middle">
+            <thead>
+                <tr>
+                    <th>ردیف</th>
+                    <th>@Html.DisplayNameFor(model => model.Date)</th>
+                    <th>نام و نام خانوادگی</th>
+                    <th>@Html.DisplayNameFor(model => model.IsConfirmed)</th>
+                    <th width="50">جزئیات</th>
+                    <th width="50">پیغام</th>
+                    <th width="50">حذف</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in data)
+                {
+                    var pd = new PersianDateTime(item.Comment.Date);
+                    <tr class="uk-text-center">
+                        <td>
+                            @i
+                        </td>
+                        <td class="sm" dir="ltr">
+                            @pd.ToShortDateString() - @pd.ToLongTimeString()
+                        </td>
+                        <td>
+                            @item.WriterName
+                        </td>
+                        <td>
+                            @if (item.Comment.IsConfirmed)
+                            {
+                                <span class="uk-text-success">تایید شده</span>
+                            }
+                            else
+                            {
+                                <span class="uk-text-danger">تایید نشده</span>
+                            }
+                        </td>
+                        <td><a class="uk-button uk-button-primary uk-button-small" onclick="showDetail(@item.Comment.Id)"><i class="far fa-eye"></i></a></td>
+                        <td><a class="uk-button uk-button-primary uk-button-small" onclick="sendMsg('@item.Comment.UserId', '@item.Email')"><i class="far fa-envelope"></i></a></td>
+                        <td><a class="uk-button uk-button-primary uk-button-small" onclick="remove(@item.Comment.Id)"><i class="fas fa-trash-alt"></i></a></td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="uk-text-center uk-width-1-1 uk-margin-top" dir="ltr">
+        @Html.PagedListPager(data, page => Url.Action("Comment", new { pageNumber = page }))
+    </div>
+</div>
+<div id="message-modal" class="uk-flex-top" uk-modal>
+    <div class="uk-modal-dialog uk-text-center uk-margin-auto-vertical">
+        <div class="uk-modal-body">
+            <div class="uk-grid-medium uk-child-width-auto uk-flex uk-flex-center" uk-grid>
+                <div><a class="uk-button uk-button-primary" id="send-email-btn" href="" target="_blank">ارسال ایمیل</a></div>
+                <div><a class="uk-button uk-button-primary" id="send-sms-btn" href="" target="_blank">ارسال SMS</a></div>
+                <div><a class="uk-button uk-button-primary" id="send-local-message" href="" target="_blank">ارسال پیام</a></div>
+            </div>
+        </div>
+        <div class="uk-modal-footer uk-text-center">
+            <button class="uk-button uk-button-danger uk-modal-close" type="button">بازگشت</button>
+        </div>
+    </div>
+</div>
+<div id="delete-modal" class="uk-flex-top" uk-modal>
+    <div class="uk-modal-dialog uk-modal-body uk-text-center uk-margin-auto-vertical">
+        <form id="delete-form" method="post" asp-action="DeleteComment" asp-controller="Admin">
+            <input type="hidden" name="id" />
+            <h3>آیا از حذف این مورد اطمینان دارید؟</h3>
+            <p class="uk-text-danger uk-text-bold">هشدار! این عملیات قابل بازگشت نیست</p>
+            <div class="uk-modal-footer uk-text-center">
+                <button class="uk-button uk-button-primary" onclick="$('#delete-form').submit()" type="button">بلی</button>
+                <button class="uk-button uk-button-danger uk-modal-close" type="button">خیر</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div id="detail-modal" uk-modal></div>

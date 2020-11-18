@@ -1,0 +1,89 @@
+﻿@{
+    Layout = null;
+    string Page = ViewData["Page"].ToString();
+}
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="language" content="FA-IR">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @RenderSection("Meta", true)
+    <partial name="_Favicons" />
+    <link href="~/lib/uikit/css/uikit-rtl.min.css" rel="stylesheet" />
+    <link href="~/css/auth.min.css" rel="stylesheet" asp-append-version="true" />
+    <script src="~/lib/uikit/js/uikit-core.min.js"></script>
+</head>
+<body>
+    <div id="logo">
+        <a asp-action="Index" asp-controller="Home">
+            <img src="~/img/logo/parsmvc-white.png" alt="pars mvc logo" />
+        </a>
+    </div>
+    <div class="form-container">
+        <div class="uk-grid-collapse" data-uk-grid>
+            <div class="image-container uk-visible@m">
+                <div class="uk-position-relative" uk-scrollspy="cls: uk-animation-fade; repeat: true">
+                    @if (string.Equals(Page, "Register"))
+                    {
+                        <img class="uk-display-block uk-width-1-1" src="~/icon/form-img.svg" />
+                    }
+                    else
+                    {
+                        <img class="uk-display-block uk-width-1-1" src="~/icon/form-img-2.svg" />
+                    }
+                </div>
+            </div>
+            <div class="uk-width-1-1 uk-width-expand@m">
+                <div class="form-content" uk-scrollspy="cls: uk-animation-fade; repeat: true">
+                    <div>
+                        <div>
+                            @if (string.Equals(Page, "Login") || string.Equals(Page, "Register") || string.Equals(Page, "ResetPassword"))
+                            {
+                                <h3>برای استفاده از امکانات کامل سایت لطفا وارد حساب کاربری خود شوید.</h3>
+                                <p class="sm">برای ارسال دیدگاه در وبلاگ و همچنین اطلاع از اخرین اخبار Pars MVC و خدماتی که در آینده در پنل کاربری اضافه خواهد شد نیاز به یک حساب کاربری دارید.</p>
+                                <div class="tab uk-margin-bottom">
+                                    <div class="uk-grid-medium uk-child-width-auto" data-uk-grid>
+                                        <div>
+                                            <a @if (string.Equals(Page, "Login")) { <text> class="active" </text> } href="/identity/account/login">ورود</a>
+                                        </div>
+                                        <div>
+                                            <a @if (string.Equals(Page, "Register")) { <text> class="active" </text> } href="/identity/account/register">عضویت</a>
+                                        </div>
+                                        <div>
+                                            <a @if (string.Equals(Page, "ResetPassword")) { <text> class="active" </text> } href="/identity/account/forgotpassword">ریست کلمه عبور</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @RenderBody()
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/uikit/dist/js/components/notification.min.js"></script>
+    @if (TempData["msg"] != null)
+    {
+        string msg = (string)TempData["msg"];
+        string[] m = msg.Split('|');
+        <script>
+            UIkit.notification({
+                message: '@m[0]',
+                status: '@m[1]',
+                pos: 'bottom-left',
+                timeout: 15000
+            });
+        </script>
+    }
+    @RenderSection("Scripts", required: false)
+    <script defer src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script defer src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script defer src="~/lib/uikit/js/uikit-icons.min.js"></script>
+    <partial name="_Preloader" />
+</body>
+</html>

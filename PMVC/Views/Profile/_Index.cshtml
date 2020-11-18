@@ -1,0 +1,86 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+
+@{
+    string type = ViewBag.type;
+    var userInfo = (ApplicationUser)ViewData["UserInfo"];
+    var data = ViewBag.data as IPagedList<ProfileVM>;
+}
+
+
+@if (data.Any())
+{
+    <div class="uk-grid-match uk-child-width-1-1 uk-child-width-1-2@m" data-uk-grid>
+        @foreach (var item in data)
+        {
+            TimeSpan time = DateTime.Now - item.Date;
+            <div>
+                <div class="uk-card uk-card-default blog-card uk-border-rounded uk-overflow-hidden uk-box-shadow-large uk-box-shadow-hover-xlarge">
+                    <div class="uk-card-body">
+                        <div>
+                            @if (time.TotalMinutes <= 60)
+                            {
+                                <span>@time.TotalMinutes.ToString("0") دقیقه قبل</span>
+                            }
+                            else if (time.TotalHours <= 24)
+                            {
+                                <span>@time.TotalHours.ToString("0") ساعت قبل</span>
+                            }
+                            else if (time.TotalDays <= 30)
+                            {
+                                <span>@time.TotalDays.ToString("0") روز قبل</span>
+                            }
+                            else
+                            {
+                                <span>@((DateTime.Now.Year * 12 + DateTime.Now.Month) - (item.Date.Year * 12 + item.Date.Month)) ماه قبل</span>
+                            }
+                            @if (item.Type.Equals((byte)ProfileVMType.Post))
+                            {
+                                <span> پستی در وبلاگ با نام </span>
+                            }
+                            else
+                            {
+                                <span> در </span>
+                            }
+                            <a href="@item.Href" target="_blank">@item.Title</a>
+                            @if (item.Type.Equals((byte)ProfileVMType.Post))
+                            {
+                                <span> را نوشت.</span>
+                            }
+                            else
+                            {
+                                <span> دیدگاهی ارسال کرد.</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (data.PageCount > 1)
+        {
+            <div class="uk-width-1-1">
+                <div class="uk-text-center uk-box-shadow-large uk-border-rounded uk-padding-small" dir="ltr">
+                    @if (type.Equals("comments"))
+                    {
+                        @Html.PagedListPager(data, page => Url.Action("IndexPartial", new { id = userInfo.UserName.ToLower(), type, p = page }), X.PagedList.Mvc.Core.Common.PagedListRenderOptions.EnableUnobtrusiveAjaxReplacing(new AjaxOptions() { HttpMethod = "POST", UpdateTargetId = "comments", LoadingElementId = "preloader" }))
+                    }
+                    else
+                    {
+                        @Html.PagedListPager(data, page => Url.Action("IndexPartial", new { id = userInfo.UserName.ToLower(), type, p = page }), X.PagedList.Mvc.Core.Common.PagedListRenderOptions.EnableUnobtrusiveAjaxReplacing(new AjaxOptions() { HttpMethod = "POST", UpdateTargetId = "posts", LoadingElementId = "preloader" }))
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="uk-margin-medium-top uk-margin-medium-bottom">
+        <div class="uk-grid-large uk-text-center uk-child-width-1-1" uk-grid>
+            <div><i class="fas fa-4x fa-exclamation-triangle uk-text-danger"></i></div>
+            <div>
+                <h2>موردی برای نمایش وجود ندارد.</h2>
+            </div>
+        </div>
+    </div>
+}

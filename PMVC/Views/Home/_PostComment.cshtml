@@ -1,0 +1,43 @@
+﻿@model Comment
+@if (User.Identity.IsAuthenticated)
+{
+    int blogId = (int)ViewData["BlogId"];
+    int commentCount = (int)ViewData["CommentCount"];
+    int inProgressCommentCount = (int)ViewData["InProgressCommentCount"];
+
+    <h4>
+        <span class="uk-margin-small-left">ارسال دیدگاه</span>
+        @if (commentCount > 0)
+        {
+            <span class="xs uk-margin-small-left">دیدگاه های شما: (@commentCount)</span>
+        }
+        @if (inProgressCommentCount > 0)
+        {
+            <span class="xs">دیدگاه های در انتظار تایید شما: (@inProgressCommentCount)</span>
+        }
+    </h4>
+    <form asp-action="SaveComment" method="post" id="save-form">
+        <input asp-for="BlogId" value="@blogId" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="uk-text-danger"></div>
+        <div class="uk-border-rounded uk-padding-small" data-uk-alert>
+            <div class="uk-grid-medium uk-child-width-1-1" data-uk-grid>
+                <div>
+                    <label class="uk-form-label">متن دیدگاه</label>
+                    <textarea asp-for="Text" rows="5" class="uk-textarea uk-border-rounded"></textarea>
+                    <div id="char-count" class="xs"><span>0</span> / 1024</div>
+                    <span asp-validation-for="Text" class="uk-text-danger"></span>
+                </div>
+                <div><button class="uk-button uk-button-primary uk-border-rounded">ثبت دیدگاه</button></div>
+            </div>
+        </div>
+    </form>
+}
+else
+{
+    <h4>ارسال دیدگاه</h4>
+    <div class="uk-border-rounded" data-uk-alert>
+        <h4>توجه</h4>
+        <p class="uk-margin-small-bottom sm">برای ارسال دیدگاهتان، باید در سایت <a asp-area="Identity" asp-page="/Account/Register" target="_blank">عـضو</a> باشید.</p>
+        <p class="no-margin sm">اگر قبلا در سایت عضو شده اید، میتوانید از <a asp-area="Identity" asp-page="/Account/Login" target="_blank">ایـنجا</a> وارد شوید.</p>
+    </div>
+}

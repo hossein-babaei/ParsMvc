@@ -1,0 +1,104 @@
+[
+  {
+    "outputFileName": "wwwroot/css/admin.min.css",
+    "inputFiles": [
+      "wwwroot/css/admin.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/admin.green.min.css",
+    "inputFiles": [
+      "wwwroot/css/admin.green.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/admin.grey.min.css",
+    "inputFiles": [
+      "wwwroot/css/admin.grey.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/admin.purple.min.css",
+    "inputFiles": [
+      "wwwroot/css/admin.purple.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/admin.red.min.css",
+    "inputFiles": [
+      "wwwroot/css/admin.red.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/admin.yellow.min.css",
+    "inputFiles": [
+      "wwwroot/css/admin.yellow.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/auth.min.css",
+    "inputFiles": [
+      "wwwroot/css/auth.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/font.min.css",
+    "inputFiles": [
+      "wwwroot/css/font.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/index-theme.min.css",
+    "inputFiles": [
+      "wwwroot/css/index-theme.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/pagedlist.min.css",
+    "inputFiles": [
+      "wwwroot/css/pagedlist.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/preload.min.css",
+    "inputFiles": [
+      "wwwroot/css/preload.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/profile.min.css",
+    "inputFiles": [
+      "wwwroot/css/profile.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/theme.min.css",
+    "inputFiles": [
+      "wwwroot/css/theme.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/tween-max.min.js",
+    "inputFiles": [
+      "wwwroot/js/tween-max.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/share-btn.min.css",
+    "inputFiles": [
+      "wwwroot/css/share-btn.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/blog-detail.min.js",
+    "inputFiles": [
+      "wwwroot/js/blog-detail.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/samples.min.js",
+    "inputFiles": [
+      "wwwroot/js/samples.js"
+    ]
+  }
+]

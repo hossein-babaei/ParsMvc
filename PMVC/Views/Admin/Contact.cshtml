@@ -1,0 +1,139 @@
+﻿@model ContactUs
+@using X.PagedList
+@using X.PagedList.Mvc.Core
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["pageId"] = 6;
+    int i = 1;
+    int p = Convert.ToInt32(HttpContextAccessor.HttpContext.Request.Query["pageNumber"]);
+    if (p > 1)
+    {
+        i = (10 * p) - (10 - 1);
+    }
+    ViewData["Title"] = "تماس ها";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var data = ViewBag.data as IPagedList<ContactUs>;
+}
+@section Links{
+    <link href="~/css/pagedlist.min.css" rel="stylesheet" />
+}
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function viewMsg(i, id, subject, status) {
+            $('#preloader').fadeIn();
+            if (status == 'False') {
+                $.post('/admin/change-contact-status', { 'id': id }, function (r) {
+                    if (r == true) {
+                        $('#msg-' + i).find('.uk-text-danger').text('خوانده شده').removeClass('uk-text-danger').addClass('uk-text-success');
+                    }
+                }, 'json');
+            }
+            var modal = $('#detail-modal');
+            modal.find('.uk-modal-title').text(subject);
+            var txt = $('#msg-' + i).find('input').val();
+            modal.find('pre').text(txt);
+            UIkit.modal(modal).show();
+            $('#preloader').fadeOut();
+        }
+        function remove(id) {
+            $('#delete-modal input').val(id);
+            UIkit.modal('#delete-modal').show();
+        }
+    </script>
+}
+<div class="uk-grid-collapse uk-child-width-1-1@s uk-margin-bottom" uk-grid>
+    <div class="uk-width-auto@m">
+        <ul class="uk-breadcrumb">
+            <li><a asp-action="Index" asp-controller="Admin">داشبورد</a></li>
+            <li><span>@ViewData["Title"]</span></li>
+        </ul>
+    </div>
+    <div class="uk-width-expand@m uk-flex uk-flex-left"></div>
+</div>
+<div class="box">
+    <div class="uk-overflow-auto">
+        <table class="uk-table uk-table-hover uk-table-divider uk-table-small uk-table-middle">
+            <thead>
+                <tr>
+                    <th width="50">#</th>
+                    <th>@Html.DisplayNameFor(model => model.Subject)</th>
+                    <th>@Html.DisplayNameFor(model => model.CreateDate)</th>
+                    <th>@Html.DisplayNameFor(model => model.AnswerDate)</th>
+                    <th>@Html.DisplayNameFor(model => model.Status)</th>
+                    <th width="60">مشاهده</th>
+                    <th width="60">حذف</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in data)
+                {
+                    var pCreateDate = new PersianDateTime(item.CreateDate);
+                    string dateTxt = "----";
+                    if (item.AnswerDate.HasValue)
+                    {
+                        var pAnswerDate = new PersianDateTime(item.AnswerDate.Value);
+                        dateTxt = pAnswerDate.ToShortDateString() + " - " + pAnswerDate.ToShortTimeString();
+                    }
+                    <tr id="msg-@i" class="uk-text-center">
+                        <td>
+                            @i
+                            <input type="hidden" value="@item.Message" />
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Subject)
+                        </td>
+                        <td class="sm" dir="ltr">
+                            @pCreateDate.ToShortDateString() - @pCreateDate.ToShortTimeString()
+                        </td>
+                        <td class="sm" dir="ltr">
+                            @dateTxt
+                        </td>
+                        @if (item.Status)
+                        {
+                            <td class="uk-text-success">خوانده شده</td>
+                        }
+                        else
+                        {
+                            <td class="uk-text-danger">خوانده نشده</td>
+                        }
+                        <td><a class="uk-button uk-button-primary uk-button-small" onclick="viewMsg(@i, @item.Id, '@item.Subject', '@item.Status')"><i class="far fa-eye"></i></a></td>
+                        <td><a class="uk-button uk-button-primary uk-button-small" onclick="remove(@item.Id)"><i class="fas fa-trash-alt"></i></a></td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="uk-text-center uk-width-1-1 uk-margin-top" dir="ltr">
+        @Html.PagedListPager(data, page => Url.Action("Contact", new { pageNumber = page }))
+    </div>
+</div>
+<div id="detail-modal" uk-modal>
+    <div class="uk-modal-dialog">
+        <div class="uk-modal-header uk-light">
+            <h2 class="uk-modal-title"></h2>
+        </div>
+        <div class="uk-modal-body">
+            <pre class="yekan"></pre>
+        </div>
+        <div class="uk-modal-footer uk-text-center">
+            <button class="uk-button uk-button-primary" type="button">ارسال پاسخ</button>
+            <button class="uk-button uk-button-danger uk-modal-close" type="button">بازگشت</button>
+        </div>
+    </div>
+</div>
+<div id="delete-modal" class="uk-flex-top" uk-modal>
+    <div class="uk-modal-dialog uk-modal-body uk-text-center uk-margin-auto-vertical">
+        <form id="delete-form" method="post" asp-action="DeleteContact" asp-controller="Admin">
+            <input type="hidden" name="id" />
+            <h3>آیا از حذف این مورد اطمینان دارید؟</h3>
+            <p>این عملیات قابل بازگشت نیست</p>
+            <div class="uk-modal-footer uk-text-center">
+                <button class="uk-button uk-button-primary" onclick="$('#delete-form').submit()" type="button">بلی</button>
+                <button class="uk-button uk-button-danger uk-modal-close" type="button">خیر</button>
+            </div>
+        </form>
+    </div>
+</div>

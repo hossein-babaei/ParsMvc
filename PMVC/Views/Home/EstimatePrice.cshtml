@@ -1,0 +1,81 @@
+﻿@section Meta{
+    <meta name="description" content="" />
+    <title>قیمت طراحی سایت - نرخ و تخمین هزینه</title>
+}
+@section Scripts{
+    <script>
+        $('.uk-button-gr').click(function () {
+            $.get('/home/', {}, function (r) {
+
+            }, 'html');
+        });
+        $('.uk-button-or').click(function () {
+            $.get('/home/', {}, function (r) {
+
+            }, 'html');
+        });
+    </script>
+}
+<div class="pg-head uk-light">
+    <div class="uk-flex uk-flex-center">
+        <h2 class="uk-text-bold">تخمین هزینه طراحی وب سایت</h2>
+    </div>
+    <ul class="uk-breadcrumb uk-position-absolute">
+        <li><a asp-action="index" asp-controller="home"><span uk-icon="icon:home; ratio:0.9"></span>خانه</a></li>
+        <li><span>تخمین هزینه</span></li>
+    </ul>
+    <div id="particles"></div>
+</div>
+<div class="uk-container">
+    <div class="uk-margin-large-top uk-margin-large-bottom uk-text-center uk-flex uk-flex-center uk-grid-small" uk-grid>
+        <div>
+            <h3 class="uk-text-bold uk-heading-small">شما را قدم به قدم تا تحقق رویایتان همراهی خواهیم کرد</h3>
+        </div>
+        <div class="uk-width-1-2@m">
+            <h4>در این صفحه شما میتوانید بنا به نیاز خود هزینه وب سایتتان را برآورد کنید. تعرفه ها و امکانات و تکنولوژی های متنوع، هر بودجه ای را پوشش خواهد داد.</h4>
+        </div>
+    </div>
+    <div class="uk-margin-xlarge-top uk-margin-xlarge-bottom uk-flex uk-flex-center uk-grid-large uk-child-width-1-1@s" uk-grid>
+        <div class="uk-width-2-5@m">
+            <div class="price-card green uk-card uk-card-default uk-card-body uk-box-shadow-large uk-border-rounded uk-position-relative">
+                <div class="uk-position-absolute uk-border-rounded gr">
+                    <img src="~/icon/best.svg" alt="special" uk-svg />
+                    <h4 class="uk-text-bold">وب سایت اختصاصی</h4>
+                </div>
+                <div class="cnt uk-border-rounded uk-box-shadow-small">
+                    <ul class="uk-list sm">
+                        <li>استفاده از تکنولوژی های Microsoft به انتخاب مشتری</li>
+                        <li>ASP.NET Core MVC یا ASP.NET MVC</li>
+                        <li>کد نویسی قالب اختصاصی و سمت سرور 0 تا 100</li>
+                        <li>قابلیت سفارشی سازی بسیار بالا در قالب و منطق برنامه</li>
+                        <li>پنل مدیریت حرفه ای و سفارشی</li>
+                        <li>پشتیبانی بلند مدت و تخصصی</li>
+                    </ul>
+                </div>
+                <div class="uk-margin-top uk-text-center">
+                    <a asp-action="UnderConstruction" asp-controller="Home" class="uk-button uk-button-gr uk-border-rounded uk-box-shadow-medium">مشاهده پلن ها</a>
+                </div>
+            </div>
+        </div>
+        <div class="uk-width-2-5@m">
+            <div class="price-card orange uk-card uk-card-default uk-card-body uk-box-shadow-large uk-border-rounded uk-position-relative">
+                <div class="uk-position-absolute uk-border-rounded or">
+                    <h4 class="uk-text-bold">وب سایت آماده</h4>
+                </div>
+                <div class="cnt uk-border-rounded uk-box-shadow-small">
+                    <ul class="uk-list sm">
+                        <li>استفاده از سیستم مدیریت محتوای WordPress</li>
+                        <li>نوشته شده به زبان php</li>
+                        <li>استفاده از قالب های آماده از پیش طراحی شده موجود</li>
+                        <li>قابلیت سفارشی سازی پایین در قالب و منطق برنامه</li>
+                        <li>پنل مدیریت حرفه ای و سفارشی</li>
+                        <li>پشتیبانی عادی</li>
+                    </ul>
+                </div>
+                <div class="uk-margin-top uk-text-center">
+                    <a asp-action="UnderConstruction" asp-controller="Home" class="uk-button uk-button-or uk-border-rounded uk-box-shadow-medium">مشاهده پلن ها</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

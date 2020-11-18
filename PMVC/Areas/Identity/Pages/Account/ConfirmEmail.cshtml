@@ -1,0 +1,25 @@
+﻿@page
+@model ConfirmEmailModel
+@{
+    ViewData["Page"] = "Confirm email";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+@section Meta{
+    <meta name="robots" content="nofollow, noindex" />
+    <title>حساب کاربری شما با موفقیت فعال شد</title>
+}
+<div class="uk-padding uk-text-center uk-light">
+    <i uk-icon="icon:mail; ratio:5.5"></i>
+</div>
+<div>
+    <h3>
+        حساب کاربری شما با موفقیت فعال شد.
+    </h3>
+</div>
+<div class="form-attachment">
+    <div class="uk-grid-small uk-child-width-1-1 uk-light" data-uk-grid>
+        <div>
+            <span>برای ورود به حساب کاربری خود <a class="uk-button uk-button-text uk-text-bold" asp-page="./Login">ایـنجا</a> کلیک کنید.</span>
+        </div>
+    </div>
+</div>

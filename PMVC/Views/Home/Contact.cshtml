@@ -1,0 +1,109 @@
+﻿@model ContactUs
+@using reCAPTCHA.AspNetCore
+@using reCAPTCHA.AspNetCore.Versions
+@using Microsoft.Extensions.Options
+@inject IOptions<RecaptchaSettings> RecaptchaSettings
+
+@section Meta{
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="اطلاعات تماس با پارس ام وی سی" />
+    <title>تماس با ما - ارتباط با پارس ام وی سی</title>
+    <link rel="canonical" href="https://parsmvc.ir/contact" />
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="تماس با ما" />
+    <meta property="og:description" content="اطلاعات تماس با پارس ام وی سی">
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://parsmvc.ir/contact" />
+    <meta property="og:image" content="https://parsmvc.ir/img/favicon/android-chrome-384x384.png" />
+    <meta property="og:site_name" content="پارس ام وی سی">
+    <meta property="article:tag" content="پارس ام وی سی">
+    <meta property="article:tag" content="تماس با ما">
+}
+@if (TempData["mail"] != null)
+{
+    @section Scripts{
+        <script>
+            $.post('@Url.Action("MailAdmin")', { 'subject': '@TempData["mail"].ToString()', 'type': 'contact' }, function myfunction() { return true; }, 'json');
+        </script>
+    }
+}
+<div class="pg-head uk-light">
+    <div class="uk-flex uk-flex-center">
+        <h2 class="uk-text-bold">تماس با ما</h2>
+    </div>
+    <ul class="uk-breadcrumb uk-position-absolute">
+        <li><a asp-action="index" asp-controller="home"><span data-uk-icon="icon:home; ratio:0.9"></span>خانه</a></li>
+        <li><span>تماس با ما</span></li>
+    </ul>
+    <div id="particles"></div>
+</div>
+<div class="uk-container">
+    <div class="cards">
+        <div class="uk-grid-medium uk-child-width-1-1@s uk-child-width-1-3@m uk-grid-match uk-text-center" data-uk-grid>
+            <div>
+                <div class="uk-card uk-card-default uk-box-shadow-large uk-box-shadow-hover-xlarge uk-card-body uk-position-relative hb-transition">
+                    <span class="circle-icon hb-transition" data-uk-icon="icon: mail; ratio: 2"></span>
+                    <h2 class="xl">ایمیل</h2>
+                    <h5 class="lg uk-text-light">info@parsmvc.ir</h5>
+                </div>
+            </div>
+            <div>
+                <div class="uk-card uk-card-default uk-box-shadow-large uk-box-shadow-hover-xlarge uk-card-body uk-position-relative hb-transition">
+                    <span class="circle-icon hb-transition" data-uk-icon="icon: location; ratio: 2"></span>
+                    <h2 class="xl">آدرس</h2>
+                    <h5 class="lg uk-text-light">تهران، مارلیک، خیابان سنبل</h5>
+                </div>
+            </div>
+            <div>
+                <div class="uk-card uk-card-default uk-box-shadow-large uk-box-shadow-hover-xlarge uk-card-body uk-position-relative hb-transition">
+                    <span class="circle-icon hb-transition" data-uk-icon="icon: receiver; ratio: 2"></span>
+                    <h2 class="xl">شماره تماس</h2>
+                    <h5 dir="ltr" class="lg uk-text-light yekan-en">0910 88 97 900</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h1 class="uk-heading-divider uk-text-center uk-h2 uk-text-bold">با ما در تماس باشید</h1>
+    <h4 class="uk-text-center">هر گونه سوال در مورد طراحی وب سایت یا کد نویسی اختصاصی داشته باشید صمیمانه پاسخگو هستیم!</h4>
+    <div class="contact-form uk-grid-large uk-grid-divider uk-child-width-1-1@s uk-child-width-1-2@m" data-uk-grid>
+        <div class="uk-text-center">
+            <img src="~/img/contact.svg" alt="تماس با ما parsmvc" />
+        </div>
+        <div>
+            <form asp-action="Contact" asp-controller="Home" method="post">
+                <div asp-validation-summary="All" class="uk-text-danger"></div>
+                <div class="uk-grid-small uk-child-width-1-1@s uk-child-width-1-2@m" data-uk-grid>
+                    <div>
+                        <label asp-for="FullName" class="uk-form-label"></label>
+                        <input asp-for="FullName" class="uk-input uk-form-small uk-border-rounded" />
+                        <span asp-validation-for="FullName" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Email" class="uk-form-label"></label>
+                        <input asp-for="Email" class="uk-input uk-form-small uk-border-rounded" />
+                        <span asp-validation-for="Email" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Subject" class="uk-form-label"></label>
+                        <input asp-for="Subject" class="uk-input uk-form-small uk-border-rounded" />
+                        <span asp-validation-for="Subject" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="PhoneNumber" class="uk-form-label"></label>
+                        <input asp-for="PhoneNumber" class="uk-input uk-form-small uk-border-rounded" />
+                        <span asp-validation-for="PhoneNumber" class="uk-text-danger"></span>
+                    </div>
+                    <div class="uk-width-1-1">
+                        <label asp-for="Message" class="uk-form-label"></label>
+                        <textarea asp-for="Message" class="uk-textarea uk-form-small uk-border-rounded" rows="3"></textarea>
+                        <span asp-validation-for="Message" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <input id="recaptcha" type="submit" value="ارسال اطلاعات" class="uk-button uk-button-primary uk-border-pill" />
+                    </div>
+                </div>
+                @(Html.Recaptcha<RecaptchaV3HiddenInput>(RecaptchaSettings?.Value, new RecaptchaV3HiddenInput { Language = "fa", Settings = RecaptchaSettings?.Value }))
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+﻿@{
+    string avatar = (string)ViewData["avatar"];
+    string name = (string)ViewData["name"];
+}
+<div id="sidebar" class="sidebar uk-visible@m">
+    <div class="sidebar__inner">
+        <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+            <div>
+                <div class="user">
+                    <div class="header">
+                        <div class="profile-picture uk-position-relative">
+                            @if (string.IsNullOrEmpty(avatar))
+                            {
+                                <i uk-icon="icon:user; ratio:3"></i>
+                            }
+                            else
+                            {
+                                <img class="uk-border-circle" src="~/img/avatar/@avatar" width="55" height="55" alt="Avatar" />
+                            }
+                            <a asp-action="UserInfo" class="uk-position-absolute uk-text-center"><span uk-icon="icon:pencil;ratio:0.75"></span></a>
+                        </div>
+                    </div>
+                    <div class="body uk-text-center samim">
+                        <p class="uk-text-bold">@name</p>
+                    </div>
+                    <div class="footer uk-text-center">
+                        <div class="uk-grid-collapse uk-child-width-1-2" uk-grid>
+                            <div>
+                                <a asp-action="ChangePassword" class="uk-display-block r">
+                                    <i uk-icon="lock"></i>
+                                    <div class="xs">تغییر کلمه عبور</div>
+                                </a>
+                            </div>
+                            <div>
+                                <a class="uk-display-block" onclick="$('#logout-form').submit()">
+                                    <i uk-icon="sign-out"></i>
+                                    <div class="xs">خروج از حساب</div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <ul class="uk-nav-default uk-nav-parent-icon" uk-nav>
+                    <li><a>حساب کاربری شما</a></li>
+                    <li>
+                        <a asp-action="Index" asp-controller="Profile"><i class="uk-margin-left far fa-id-badge"></i>پروفایل</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="offcanvas-profile" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <ul class="uk-nav-default uk-nav-parent-icon" uk-nav>
+            <li><a>حساب کاربری شما</a></li>
+            <li>
+                <a asp-action="Index" asp-controller="Profile"><i class="uk-margin-left far fa-id-badge"></i>پروفایل</a>
+            </li>
+        </ul>
+    </div>
+</div>

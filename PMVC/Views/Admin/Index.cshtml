@@ -1,0 +1,15 @@
+﻿
+@{
+    ViewData["pageId"] = 0;
+    ViewData["Title"] = "داشبورد";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<ul class="uk-breadcrumb">
+    <li><a asp-action="Index" asp-controller="Admin">داشبورد</a></li>
+    <li><span>مشاهده داشبورد</span></li>
+</ul>
+<div class="box">
+    آدرس آی پی: @ViewData["ip"]
+</div>
+

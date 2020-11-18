@@ -1,0 +1,317 @@
+﻿@model List<Comment>
+@if (Model.Count > 0)
+{
+    <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+        @foreach (var item in Model.Where(a => a.Parent.Equals(0)))
+        {
+            TimeSpan time = DateTime.Now - item.Date;
+            item.Text = item.Text.Replace("\n", "<br />");
+            item.Text = item.Text.Replace("\r\n", "<br />");
+            <div>
+                <div class="comment-container uk-border-rounded" id="comment-@item.Id">
+                    <div class="uk-grid-small uk-grid-divider uk-flex-center uk-flex-middle" uk-grid>
+                        <div class="uk-width-1-1@s uk-width-auto@m uk-text-center">
+                            @if (string.IsNullOrEmpty(item.User.Avatar))
+                            {
+                                <div class="uk-border-circle uk-box-shadow-medium comment-img"><i uk-icon="icon: user; ratio: 2"></i></div>
+                            }
+                            else
+                            {
+                                <img class="uk-border-circle uk-box-shadow-medium comment-img" src="~/img/users/@item.User.Avatar" />
+                            }
+                        </div>
+                        <div class="uk-width-1-1@s uk-width-expand@m">
+                            <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+                                <div class="comment-info">
+                                    <div class="uk-grid-small uk-child-width-auto uk-grid-divider uk-flex-center" uk-grid>
+                                        @if (string.IsNullOrWhiteSpace(item.User.Firstname))
+                                        {
+                                            <div><span>@item.User.Email</span></div>
+                                        }
+                                        else
+                                        {
+                                            <div><span>@item.User.Firstname @item.User.Lastname</span></div>
+                                        }
+                                        <div>
+                                            @if (time.TotalMinutes <= 60)
+                                            {
+                                                <span>@time.TotalMinutes.ToString("0") دقیقه قبل</span>
+                                            }
+                                            else if (time.TotalHours <= 24)
+                                            {
+                                                <span>@time.TotalHours.ToString("0") ساعت قبل</span>
+                                            }
+                                            else if (time.TotalDays <= 30)
+                                            {
+                                                <span>@time.TotalDays.ToString("0") روز قبل</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@((DateTime.Now.Year * 12 + DateTime.Now.Month) - (item.Date.Year * 12 + item.Date.Month)) ماه قبل</span>
+                                            }
+                                        </div>
+                                        <div><a>لـینک</a></div>
+                                    </div>
+                                </div>
+                                <div><p class="md">@Html.Raw(item.Text)</p></div>
+                            </div>
+                        </div>
+                        <div class="comment-score uk-width-1-1">
+                            <div class="uk-grid-small uk-child-width-1-2" data-uk-grid>
+                                <div>
+                                    @if (User.Identity.IsAuthenticated)
+                                    {
+                                        <div class="comment-like uk-display-inline-block pointer" data-uk-tooltip="title: موافقم; delay: 200; animation: uk-animation-scale-up; duration: 300" onclick="commentAction(this, @item.Id)">
+                                            <span class="comment-score-number">@item.CommentScore.Where(a => a.Type).Count()</span>
+                                            <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                        </div>
+                                        <div class="comment-dislike uk-display-inline-block pointer uk-text-danger" data-uk-tooltip="title: مخالفم; delay: 200; animation: uk-animation-scale-up; duration: 300" onclick="commentAction(this, @item.Id)">
+                                            <span class="comment-score-number">@item.CommentScore.Where(a => !a.Type).Count()</span>
+                                            <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="comment-like uk-display-inline-block pointer" data-uk-tooltip="title: موافقم; delay: 200; animation: uk-animation-scale-up; duration: 300" uk-toggle="#warn-modal">
+                                            <span class="comment-score-number">@item.CommentScore.Where(a => a.Type).Count()</span>
+                                            <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                        </div>
+                                        <div class="comment-dislike uk-display-inline-block pointer uk-text-danger" data-uk-tooltip="title: مخالفم; delay: 200; animation: uk-animation-scale-up; duration: 300" uk-toggle="#warn-modal">
+                                            <span class="comment-score-number">@item.CommentScore.Where(a => !a.Type).Count()</span>
+                                            <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                        </div>
+                                    }
+                                </div>
+                                <div>
+                                    <div class="uk-text-left">
+                                        @if (User.Identity.IsAuthenticated)
+                                        {
+                                            <i class="pointer" role="button" uk-icon="icon: reply; ratio: 0.8" data-uk-tooltip="title: پاسخ; delay: 200; animation: uk-animation-scale-up; duration: 300" onclick="replay(@item.Id, @item.BlogId)"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="pointer" role="button" uk-icon="icon: reply; ratio: 0.8" data-uk-tooltip="title: پاسخ; delay: 200; animation: uk-animation-scale-up; duration: 300"></i>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if (Model.Any(a => a.Parent.Equals(item.Id) && a.IsConfirmed))
+                    {
+                        List<Comment> list = Model.Where(a => a.Parent.Equals(item.Id) && a.IsConfirmed).ToList();
+
+                        <div class="uk-grid-small uk-child-width-1-1 uk-flex-center uk-flex-middle" uk-grid>
+                            @foreach (var replay in list)
+                            {
+                                TimeSpan time2 = DateTime.Now - replay.Date;
+                                replay.Text = replay.Text.Replace("\n", "<br />");
+                                replay.Text = replay.Text.Replace("\r\n", "<br />");
+
+                                <div>
+                                    <div class="comment-replay-container uk-border-rounded uk-box-shadow-small" id="comment-@replay.Id">
+                                        <div class="uk-grid-small uk-grid-divider uk-flex-center uk-flex-middle" uk-grid>
+                                            <div class="uk-width-1-1@s uk-width-auto@m uk-text-center">
+                                                @if (string.IsNullOrEmpty(replay.User.Avatar))
+                                                {
+                                                    <div class="uk-border-circle uk-box-shadow-medium comment-img"><i uk-icon="icon: user; ratio: 2"></i></div>
+                                                }
+                                                else
+                                                {
+                                                    <img class="uk-border-circle uk-box-shadow-medium comment-img" src="~/img/users/@replay.User.Avatar" />
+                                                }
+                                            </div>
+                                            <div class="uk-width-1-1@s uk-width-expand@m">
+                                                <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+                                                    <div class="comment-info">
+                                                        <div class="uk-grid-small uk-child-width-auto uk-grid-divider uk-flex-center" uk-grid>
+                                                            @if (string.IsNullOrWhiteSpace(replay.User.Firstname))
+                                                            {
+                                                                <div><span>@replay.User.Email</span></div>
+                                                            }
+                                                            else
+                                                            {
+                                                                <div><span>@replay.User.Firstname @replay.User.Lastname</span></div>
+                                                            }
+                                                            <div>
+                                                                @if (time2.TotalMinutes <= 60)
+                                                                {
+                                                                    <span>@time2.TotalMinutes.ToString("0") دقیقه قبل</span>
+                                                                }
+                                                                else if (time2.TotalHours <= 24)
+                                                                {
+                                                                    <span>@time2.TotalHours.ToString("0") ساعت قبل</span>
+                                                                }
+                                                                else if (time2.TotalDays <= 30)
+                                                                {
+                                                                    <span>@time2.TotalDays.ToString("0") روز قبل</span>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span>@((DateTime.Now.Year * 12 + DateTime.Now.Month) - (replay.Date.Year * 12 + replay.Date.Month)) ماه قبل</span>
+                                                                }
+                                                            </div>
+                                                            <div><a>لـینک</a></div>
+                                                        </div>
+                                                    </div>
+                                                    <div><p class="md">@Html.Raw(replay.Text)</p></div>
+                                                </div>
+                                            </div>
+                                            <div class="comment-score uk-width-1-1">
+                                                <div class="uk-grid-small uk-child-width-1-2" data-uk-grid>
+                                                    <div>
+                                                        @if (User.Identity.IsAuthenticated)
+                                                        {
+                                                            <div class="comment-like uk-display-inline-block pointer" data-uk-tooltip="title: موافقم; delay: 200; animation: uk-animation-scale-up; duration: 300" onclick="commentAction(this, @replay.Id)">
+                                                                <span class="comment-score-number">@replay.CommentScore.Where(a => a.Type).Count()</span>
+                                                                <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                                            </div>
+                                                            <div class="comment-dislike uk-display-inline-block pointer uk-text-danger" data-uk-tooltip="title: مخالفم; delay: 200; animation: uk-animation-scale-up; duration: 300" onclick="commentAction(this, @replay.Id)">
+                                                                <span class="comment-score-number">@replay.CommentScore.Where(a => !a.Type).Count()</span>
+                                                                <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="comment-like uk-display-inline-block pointer" data-uk-tooltip="title: موافقم; delay: 200; animation: uk-animation-scale-up; duration: 300" uk-toggle="#warn-modal">
+                                                                <span class="comment-score-number">@replay.CommentScore.Where(a => a.Type).Count()</span>
+                                                                <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                                            </div>
+                                                            <div class="comment-dislike uk-display-inline-block pointer uk-text-danger" data-uk-tooltip="title: مخالفم; delay: 200; animation: uk-animation-scale-up; duration: 300" uk-toggle="#warn-modal">
+                                                                <span class="comment-score-number">@replay.CommentScore.Where(a => !a.Type).Count()</span>
+                                                                <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                    <div>
+                                                        <div class="uk-text-left">
+                                                            @if (User.Identity.IsAuthenticated)
+                                                            {
+                                                                <i class="pointer" role="button" uk-icon="icon: reply; ratio: 0.8" data-uk-tooltip="title: پاسخ; delay: 200; animation: uk-animation-scale-up; duration: 300" onclick="replay(@replay.Id, @replay.BlogId)"></i>
+                                                            }
+                                                            else
+                                                            {
+                                                                <i class="pointer" role="button" uk-icon="icon: reply; ratio: 0.8" data-uk-tooltip="title: پاسخ; delay: 200; animation: uk-animation-scale-up; duration: 300"></i>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @if (Model.Any(a => a.Parent.Equals(replay.Id) && a.IsConfirmed))
+                                        {
+                                            List<Comment> list2 = Model.Where(a => a.Parent.Equals(replay.Id) && a.IsConfirmed).ToList();
+
+                                            <div class="uk-grid-small uk-child-width-1-1 uk-flex-center uk-flex-middle" uk-grid>
+                                                @foreach (var replay2 in list2)
+                                                {
+                                                    TimeSpan time3 = DateTime.Now - replay2.Date;
+                                                    replay2.Text = replay2.Text.Replace("\n", "<br />");
+                                                    replay2.Text = replay2.Text.Replace("\r\n", "<br />");
+
+                                                    <div>
+                                                        <div class="comment-container uk-border-rounded uk-box-shadow-small" id="comment-@replay2.Id">
+                                                            <div class="uk-grid-small uk-grid-divider uk-flex-center uk-flex-middle" uk-grid>
+                                                                <div class="uk-width-1-1@s uk-width-auto@m uk-text-center">
+                                                                    @if (string.IsNullOrEmpty(replay2.User.Avatar))
+                                                                    {
+                                                                        <div class="uk-border-circle uk-box-shadow-medium comment-img"><i uk-icon="icon: user; ratio: 2"></i></div>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <img class="uk-border-circle uk-box-shadow-medium comment-img" src="~/img/users/@replay2.User.Avatar" />
+                                                                    }
+                                                                </div>
+                                                                <div class="uk-width-1-1@s uk-width-expand@m">
+                                                                    <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+                                                                        <div class="comment-info">
+                                                                            <div class="uk-grid-small uk-child-width-auto uk-grid-divider uk-flex-center" uk-grid>
+                                                                                @if (string.IsNullOrWhiteSpace(replay2.User.Firstname))
+                                                                                {
+                                                                                    <div><span>@replay2.User.Email</span></div>
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    <div><span>@replay2.User.Firstname @replay2.User.Lastname</span></div>
+                                                                                }
+                                                                                <div>
+                                                                                    @if (time3.TotalMinutes <= 60)
+                                                                                    {
+                                                                                        <span>@time3.TotalMinutes.ToString("0") دقیقه قبل</span>
+                                                                                    }
+                                                                                    else if (time3.TotalHours <= 24)
+                                                                                    {
+                                                                                        <span>@time3.TotalHours.ToString("0") ساعت قبل</span>
+                                                                                    }
+                                                                                    else if (time3.TotalDays <= 30)
+                                                                                    {
+                                                                                        <span>@time3.TotalDays.ToString("0") روز قبل</span>
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <span>@((DateTime.Now.Year * 12 + DateTime.Now.Month) - (replay2.Date.Year * 12 + replay2.Date.Month)) ماه قبل</span>
+                                                                                    }
+                                                                                </div>
+                                                                                <div><a>لـینک</a></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div><p class="md">@Html.Raw(replay2.Text)</p></div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="comment-score uk-width-1-1">
+                                                                    <div class="uk-grid-small uk-child-width-1-2" data-uk-grid>
+                                                                        <div>
+                                                                            @if (User.Identity.IsAuthenticated)
+                                                                            {
+                                                                                <div class="comment-like uk-display-inline-block pointer" data-uk-tooltip="title: موافقم; delay: 200; animation: uk-animation-scale-up; duration: 300" onclick="commentAction(this, @replay2.Id)">
+                                                                                    <span class="comment-score-number">@replay2.CommentScore.Where(a => a.Type).Count()</span>
+                                                                                    <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                                                                </div>
+                                                                                <div class="comment-dislike uk-display-inline-block pointer uk-text-danger" data-uk-tooltip="title: مخالفم; delay: 200; animation: uk-animation-scale-up; duration: 300" onclick="commentAction(this, @replay2.Id)">
+                                                                                    <span class="comment-score-number">@replay2.CommentScore.Where(a => !a.Type).Count()</span>
+                                                                                    <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                                                                </div>
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <div class="comment-like uk-display-inline-block pointer" data-uk-tooltip="title: موافقم; delay: 200; animation: uk-animation-scale-up; duration: 300" uk-toggle="#warn-modal">
+                                                                                    <span class="comment-score-number">@replay2.CommentScore.Where(a => a.Type).Count()</span>
+                                                                                    <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                                                                </div>
+                                                                                <div class="comment-dislike uk-display-inline-block pointer uk-text-danger" data-uk-tooltip="title: مخالفم; delay: 200; animation: uk-animation-scale-up; duration: 300" uk-toggle="#warn-modal">
+                                                                                    <span class="comment-score-number">@replay2.CommentScore.Where(a => !a.Type).Count()</span>
+                                                                                    <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                                                                </div>
+                                                                            }
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="uk-border-rounded uk-padding" data-uk-alert>
+        <div class="uk-grid-small uk-child-width-1-1 uk-flex-center uk-flex-middle uk-text-center" uk-grid>
+            <div>
+                <span><i uk-icon="icon: info; ratio: 3"></i></span>
+            </div>
+            <div>
+                <h3 class="no-margin">تاکنون دیدگاهی برای این مطلب درج نشده است.</h3>
+            </div>
+        </div>
+    </div>
+}

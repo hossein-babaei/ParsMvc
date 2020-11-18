@@ -1,0 +1,52 @@
+﻿@page
+@model RegisterModel
+@using reCAPTCHA.AspNetCore
+@using reCAPTCHA.AspNetCore.Versions
+@using Microsoft.Extensions.Options
+@inject IOptions<RecaptchaSettings> RecaptchaSettings
+@{
+    ViewData["Page"] = "Register";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+@section Meta{
+    <meta name="description" content="ثبت نام و ایجاد حساب کاربری در پارس ام وی سی" />
+    <title>ایجاد حساب کاربری</title>
+    <link rel="canonical" href="https://parsmvc.ir/identity/account/register" />
+}
+
+<form asp-route-returnUrl="@Model.ReturnUrl" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="uk-grid-small uk-child-width-1-1 uk-light" data-uk-grid>
+        <div>
+            <input asp-for="Input.Firstname" class="uk-input uk-border-rounded" autocomplete="off" placeholder="@Html.DisplayNameFor(a => a.Input.Firstname)" />
+            <span asp-validation-for="Input.Firstname" class="uk-text-danger"></span>
+        </div>
+        <div>
+            <input asp-for="Input.Lastname" class="uk-input uk-border-rounded" autocomplete="off" placeholder="@Html.DisplayNameFor(a => a.Input.Lastname)" />
+            <span asp-validation-for="Input.Lastname" class="uk-text-danger"></span>
+        </div>
+        <div>
+            <input dir="ltr" asp-for="Input.Email" class="uk-input uk-border-rounded" autocomplete="off" placeholder="@Html.DisplayNameFor(a => a.Input.Email)" />
+            <span asp-validation-for="Input.Email" class="uk-text-danger"></span>
+        </div>
+        <div>
+            <input dir="ltr" asp-for="Input.Password" class="uk-input uk-border-rounded" autocomplete="off" placeholder="@Html.DisplayNameFor(a => a.Input.Password)" />
+            <span asp-validation-for="Input.Password" class="uk-text-danger"></span>
+        </div>
+        <div>
+            <input dir="ltr" asp-for="Input.ConfirmPassword" class="uk-input uk-border-rounded" autocomplete="off" placeholder="@Html.DisplayNameFor(a => a.Input.ConfirmPassword)" />
+            <span asp-validation-for="Input.ConfirmPassword" class="uk-text-danger"></span>
+        </div>
+        <div>
+            <button class="uk-button uk-button-default uk-border-rounded">ثبت اطلاعات</button>
+        </div>
+    </div>
+    @(Html.Recaptcha<RecaptchaV3HiddenInput>(RecaptchaSettings?.Value, new RecaptchaV3HiddenInput { Language = "fa", Settings = RecaptchaSettings?.Value }))
+</form>
+<div class="form-attachment">
+    <div class="uk-grid-small uk-child-width-1-1 uk-light" data-uk-grid>
+        <div>
+            <span>حساب کاربری دارید؟ <a class="uk-button uk-button-text uk-text-bold" asp-page="./Login">وارد شوید</a>.</span>
+        </div>
+    </div>
+</div>

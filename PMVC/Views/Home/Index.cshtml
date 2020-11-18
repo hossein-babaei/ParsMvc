@@ -1,0 +1,359 @@
+﻿@model HomeVM
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="language" content="FA-IR">
+    <meta name="robots" content="index, follow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="طراحی سایت و کد نویسی اختصاصی وب سایت و برنامه های تحت وب با بهترین خدمات، کیفیت و قیمت با بروزترین تکنولوژی های مایکروسافت" />
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="طراحی سایت بهینه سازی و کد نویسی برنامه های تحت وب" />
+    <meta property="og:description" content="طراحی سایت و کد نویسی اختصاصی وب سایت و برنامه های تحت وب با بهترین خدمات، کیفیت و قیمت با بروزترین تکنولوژی های مایکروسافت">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://parsmvc.ir" />
+    <meta property="og:image" content="https://parsmvc.ir/img/favicon/android-chrome-384x384.png" />
+    <meta property="og:site_name" content="پارس ام وی سی">
+    <partial name="_Favicons" />
+    <title>طراحی سایت بهینه سازی و کد نویسی برنامه های تحت وب | پارس ام وی سی Pars MVC</title>
+    <link rel="canonical" href="https://parsmvc.ir" />
+    <link href="~/lib/uikit/css/uikit-rtl.min.css" rel="stylesheet" />
+    <link href="~/css/index-theme.min.css" rel="stylesheet" asp-append-version="true" />
+    <script src="~/lib/uikit/js/uikit-core.min.js"></script>
+    @*<script type="text/javascript">!function () { function t() { var t = document.createElement("script"); t.type = "text/javascript", t.async = !0, localStorage.getItem("rayToken") ? t.src = "https://app.raychat.io/scripts/js/" + o + "?rid=" + localStorage.getItem("rayToken") + "&href=" + window.location.href : t.src = "https://app.raychat.io/scripts/js/" + o; var e = document.getElementsByTagName("script")[0]; e.parentNode.insertBefore(t, e) } var e = document, a = window, o = "1e9213ff-90f0-484a-b8f3-c744a0dd0a24"; "complete" == e.readyState ? t() : a.attachEvent ? a.attachEvent("onload", t) : a.addEventListener("load", t, !1) }();</script>*@
+</head>
+<body>
+    <div id="top-sction" class="hb-theme-color">
+        <div data-uk-sticky="show-on-up: true; animation: uk-animation-slide-top; sel-target: .uk-navbar-container; cls-active: uk-navbar-sticky; cls-inactive: uk-navbar-transparent uk-light; top: 700; bottom: #top-section;" class="uk-sticky">
+            <nav class="uk-navbar-container uk-container uk-container-expand uk-navbar uk-light" data-uk-navbar="align:right">
+                <div class="uk-navbar-right">
+                    <a class="uk-navbar-item uk-logo" asp-action="Index" asp-controller="Home"><img src="~/img/logo/parsmvc-white.png" alt="parsmvc" /></a>
+                </div>
+                <div class="uk-navbar-left">
+                    <ul class="uk-navbar-nav uk-visible@m">
+                        <li><a asp-action="Blog" asp-controller="Home" class="uk-button uk-button-text">بلاگ</a></li>
+                        <li><a asp-action="Samples" asp-controller="Home" class="uk-button uk-button-text">نمونه کار ها</a></li>
+                        <li><a asp-action="About" asp-controller="Home" class="uk-button uk-button-text">درباره ما</a></li>
+                        <li><a asp-action="Contact" asp-controller="Home" class="uk-button uk-button-text">تماس با ما</a></li>
+                    </ul>
+                    <div id="user-toggle" class="uk-navbar-item uk-position-relative">
+                        <partial name="_IsOnline" />
+                        <a data-uk-icon="icon: users; ratio: 1.1" href="#auth-modal" data-uk-toggle></a>
+                    </div>
+                    <div class="uk-navbar-item">
+                        <a asp-action="EstimatePrice" asp-controller="Home" class="uk-button uk-button-default uk-border-pill uk-margin-small-right font uk-visible@m">تخمین هزینه</a>
+                        <a class="uk-navbar-toggle uk-hidden@m" href="#small-menu" data-uk-toggle>
+                            <span data-uk-icon="icon:menu;ratio:2"></span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <h1 class="uk-hidden">طراحی سایت حرفه ای و برنامه نویسی اختصاصی همراه با پشتیبانی کامل توسط تکنولوژی های مایکروسافت</h1>
+        <div id="particles">
+            <div class="mask"></div>
+            <span id="hb-write" class="uk-text-center">
+                <span class="uk-text-bold">پارس ام وی سی</span>
+                <br />
+                <span class="text"></span>
+            </span>
+        </div>
+        <img src="~/img/wave.png" alt="bg-wave" />
+    </div>
+    <!--Introduction-->
+    <div class="intro">
+        <div class="uk-container">
+            <div class="uk-width-1-1">
+                <div class="uk-grid-large uk-child-width-1-3 uk-text-center" data-uk-grid>
+                    <div>
+                        <div class="uk-card uk-card-default uk-card-body uk-border-rounded hvr-float-shadow">
+                            <div class="i-c">
+                                <img src="~/icon/1.svg" class="uk-preserve" alt="پشتیبانی رایگان" />
+                            </div>
+                            <h2 class="uk-h3">پشتیبانی رایگان</h2>
+                            <h5 class="uk-text-light" data-uk-scrollspy="cls: uk-animation-fade; delay: 100; repeat: true">یکی از مهم ترین عوامل برای یک وب سایت موفق پشتیبانی قوی آن است</h5>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="uk-card uk-card-default uk-card-body uk-border-rounded hvr-float-shadow">
+                            <div class="i-c">
+                                <img src="~/icon/2.svg" class="uk-preserve" alt="طراحی حرفه ای" />
+                            </div>
+                            <h2 class="uk-h3">طراحی حرفه ای</h2>
+                            <h5 class="uk-text-light" data-uk-scrollspy="cls: uk-animation-fade; delay: 100; repeat: true">تیم طراحی پارس ام وی سی، مجری حرفه ای کسب و کار اینترنتی شما خواهد بود</h5>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="uk-card uk-card-default uk-card-body uk-border-rounded hvr-float-shadow">
+                            <div class="i-c">
+                                <img src="~/icon/3.svg" class="uk-preserve" alt="وب سایت اختصاصی" />
+                            </div>
+                            <h2 class="uk-h3">وب سایت اختصاصی</h2>
+                            <h5 class="uk-text-light" data-uk-scrollspy="cls: uk-animation-fade; delay: 100; repeat: true">کد هایی که فقط برای شما نوشته می شوند. با طراحی وب اختصاصی ما متمایز باشید</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="intro2">
+        <img src="~/img/wave.png" alt="bg-wave" />
+        <div class="uk-container uk-text-center">
+            <h2 class="uk-text-bold">مراحل طراحی یک وب سایت اختصاصی</h2>
+            <div class="uk-margin-medium-top uk-padding cnt" data-uk-scrollspy="cls: uk-animation-slide-bottom-medium; delay: 300">
+                <ul class="uk-flex-center" uk-tab="animation: uk-animation-fade; duration: 200">
+                    <li class="uk-active"><a class="font-bold" data-uk-tooltip="title: مرحله اول; delay: 200; animation: uk-animation-slide-top-medium; duration: 200">طراحی ایده شما</a></li>
+                    <li><a class="font-bold" data-uk-tooltip="title: مرحله دوم; delay: 200; animation: uk-animation-slide-top-medium; duration: 200">طراحی قالب و گرافیک</a></li>
+                    <li><a class="font-bold" data-uk-tooltip="title: مرحله سوم; delay: 200; animation: uk-animation-slide-top-medium; duration: 200">پیاده سازی کد ها</a></li>
+                </ul>
+                <ul class="uk-switcher uk-margin">
+                    <li class="uk-padding-small">
+                        <div class="uk-grid-medium uk-text-center uk-child-width-1-1@s uk-child-width-1-2@m" data-uk-grid>
+                            <div><img class="uk-width-1-2 uk-preserve" width="265" height="265" alt="مرحله اول طراحی وب سایت" data-src="/icon/4.svg" data-uk-img /></div>
+                            <div><h3>تیم پارس ام وی سی با در نظر گرفتن نیاز ها و درخواست شما، یک نقشه کلی از صفحات وب مورد نیاز شما طراحی خواهد کرد. طرحی که پس از تایید شما به مرحله بعدی خواهد رفت.</h3></div>
+                        </div>
+                    </li>
+                    <li class="uk-padding-small">
+                        <div class="uk-grid-medium uk-text-center uk-child-width-1-1@s uk-child-width-1-2@m" data-uk-grid>
+                            <div><img class="uk-width-1-2 uk-preserve" width="265" height="265" alt="مرحله دوم طراحی وب سایت" data-src="/icon/5.svg" data-uk-img /></div>
+                            <div><h3>طراحان ما بر اساس اطلاعات تایید شده مرحله قبل و طرح و رنگ متناسب با ایده و سلیقه شما نقشه اولیه و هویت بصری کسب و کارتان را به صورت گرافیکی طراحی و ارائه می دهند.</h3></div>
+                        </div>
+                    </li>
+                    <li class="uk-padding-small">
+                        <div class="uk-grid-medium uk-text-center uk-child-width-1-1@s uk-child-width-1-2@m" data-uk-grid>
+                            <div><img class="uk-width-1-2 uk-preserve" width="265" height="265" alt="مرحله سوم طراحی وب سایت" data-src="/icon/6.svg" data-uk-img /></div>
+                            <div><h3>برنامه نویسان ما در این مرحله، پس از تایید دو مرحله قبلی توسط شما؛ رویای اینترنتی شما را به واقعیت تبدیل خواهند کرد. کد نویسی با توجه به تکنولوژی انتخابی شما به بهترین نحو انجام خواهد شد.</h3></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+        <div class="wave wave4"></div>
+    </div>
+    <div class="intro3">
+        <div class="uk-container uk-text-center">
+            <div class="uk-grid-small" data-uk-grid>
+                <div class="uk-width-1-1@s uk-width-1-2@m">
+                    <div class="uk-padding" data-uk-scrollspy="cls: uk-animation-slide-top-medium; delay: 400">
+                        <img class="uk-width-1-2 uk-preserve" width="257" height="257" alt="وب سایت بهینه" data-src="/icon/7.svg" data-uk-img />
+                        <h3 class="uk-text-bold">وب سایت بهینه</h3>
+                        <h4 class="uk-h5 uk-margin-small-top">ما تمامی اصول و استاندارد های بهینه سازی اولیه برای موتور های جستجو (SEO) را در کد نویسی اختصاصی وب سایت شما لحاظ خواهیم کرد و به راحتی می تواند رتبه های خوبی در گوگل کسب کند.</h4>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-2@m">
+                    <div class="uk-padding" data-uk-scrollspy="cls: uk-animation-slide-top-medium; delay: 400">
+                        <img class="uk-width-1-2 uk-preserve" width="257" height="257" alt="طراحی ریسپانسیو یا واکنشگرا" data-src="/icon/8.svg" data-uk-img />
+                        <h3 class="uk-text-bold">طراحی ریسپانسیو یا واکنشگرا</h3>
+                        <h4 class="uk-h5 uk-margin-small-top">صفحات وب سایت شما خودش را با اندازه نمایشگر دستگاه تطبیق خواهد داد. بدان معنی که وب سایت شما طیف وسیعی از کاربران؛ از کاربران موبایلی تا کاربران با مانیتور های بزرگ را پوشش خواهد داد.</h4>
+                    </div>
+                </div>
+                <div class="uk-width-1-2 uk-width-1-4@m hvr-grow">
+                    <div class="uk-padding-small" data-uk-scrollspy="cls: uk-animation-slide-bottom-medium; delay: 400">
+                        <img class="uk-width-1-2 uk-preserve" width="130" height="130" alt="امنیت قوی" data-src="/icon/003-antivirus.svg" data-uk-img />
+                        <h4 class="uk-text-bold">امنیت قوی</h4>
+                        <h5 class="uk-h6 uk-margin-small-top">با استفاده از تکنولوژی های امنیتی Microsoft امنیت وب سایت شما تضمین خواهد شد.</h5>
+                    </div>
+                </div>
+                <div class="uk-width-1-2 uk-width-1-4@m hvr-grow">
+                    <div class="uk-padding-small" data-uk-scrollspy="cls: uk-animation-slide-bottom-medium; delay: 400">
+                        <img class="uk-width-1-2 uk-preserve" width="130" height="130" alt="ابزار مدیریتی" data-src="/icon/013-laptop-1.svg" data-uk-img />
+                        <h4 class="uk-text-bold">ابزار مدیریتی</h4>
+                        <h5 class="uk-h6 uk-margin-small-top">ما برای تمامی پروژه هایمان سیستم مدیریت محتوای اختصاصی طراحی می کنیم تا شما به سادگی سایت خود را مدیریت کنید.</h5>
+                    </div>
+                </div>
+                <div class="uk-width-1-2 uk-width-1-4@m hvr-grow">
+                    <div class="uk-padding-small" data-uk-scrollspy="cls: uk-animation-slide-bottom-medium; delay: 400">
+                        <img class="uk-width-1-2 uk-preserve" width="130" height="130" alt="سرعت بالا" data-src="/icon/022-performance.svg" data-uk-img />
+                        <h4 class="uk-text-bold">سرعت بالا</h4>
+                        <h5 class="uk-h6 uk-margin-small-top">وب سایت شما در کسری از ثانیه برای کاربران شما بارگزاری خواهد شد و از رقبایتان سریعتر خواهید بود.</h5>
+                    </div>
+                </div>
+                <div class="uk-width-1-2 uk-width-1-4@m hvr-grow">
+                    <div class="uk-padding-small" data-uk-scrollspy="cls: uk-animation-slide-bottom-medium; delay: 400">
+                        <img class="uk-width-1-2 uk-preserve" width="130" height="130" alt="آموزش و پشتیبانی" data-src="/icon/009-counsel.svg" data-uk-img />
+                        <h4 class="uk-text-bold">آموزش و پشتیبانی</h4>
+                        <h5 class="uk-h6 uk-margin-small-top">ما نحوه مدیریت وب سایت و اصول ابتدایی سئو را به شما می آموزیم و پاسخگوی سوالات و ابهامات شما هستیم.</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="intro4">
+        <div class="uk-container">
+            <div class="uk-grid-medium" data-uk-grid>
+                <div class="uk-width-1-1@s uk-width-1-5@m uk-text-center" data-uk-scrollspy="cls: uk-animation-slide-right-medium; delay: 400;">
+                    <img class="svg uk-preserve" width="194" height="194" data-src="/icon/005-cost.svg" alt="هزینه طراحی وب سایت با asp.net core mvc" data-uk-img />
+                </div>
+                <div class="uk-width-1-1@s uk-width-4-5@m">
+                    <h3 class="uk-text-bold">می خواهید هزینه طراحی وب سایتتان را بدانید؟</h3>
+                    <h6 class="yekan">پارس MVC با ارائه راهکار نوین و سیستم هوشمند تخمین هزینه خود پاسخ سوال شما را خواهد داد. شما می توانید از سیستم های مدیریتی آماده با هزینه کم و انعطاف نسبتا پایین استفاده کنید و یا می توانید از پلن کد نویسی اختصاصی با تکنولوژی Microsoft ASP.NET MVC استفاده کنید؛ که طبیعتا هزینه و زمان بیشتری برای ما و شما خواهد داشت.</h6>
+                    <div class="uk-grid-small uk-child-width-1-1 uk-flex-left@m" data-uk-grid>
+                        <div class="uk-width-auto@m">
+                            <a class="uk-button uk-button-primary uk-border-pill uk-width-1-1@s uk-width-auto@m uk-box-shadow-medium" asp-action="UnderConstruction" asp-controller="Home">تخمین هزینه طراحی سایت<span class="uk-margin-small-right uk-visible@m" data-uk-icon="nut"></span></a>
+                        </div>
+                        <div class="uk-width-auto@m">
+                            <a class="uk-button uk-button-secondary uk-border-pill uk-width-1-1@s uk-width-auto@m uk-box-shadow-medium" asp-action="Contact" asp-controller="Home">درخواست مشاوره<span class="uk-margin-small-right uk-visible@m" data-uk-icon="receiver"></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="faq">
+        <div class="uk-container">
+            <h2 class="uk-text-center uk-text-bold">سوالات متداول</h2>
+            <h4 class="uk-text-center uk-text-bold uk-margin-small-top">سوالات متداول مشتریان ما پیرامون طراحی وب سایت</h4>
+            <ul class="uk-margin-medium-top" data-uk-accordion="transition:ease-in-out" data-uk-scrollspy="cls: uk-animation-slide-top-medium; target: li; delay: 250">
+                @foreach (var item in Model.Faq)
+                {
+                    <li class="@if (item.Sort.Equals(1)) { <text>uk-open</text> } uk-box-shadow-medium">
+                        <a class="uk-accordion-title"><h3 class="uk-text-bold uk-h4">@item.Question</h3></a>
+                        <div class="uk-accordion-content">
+                            <p class="pre">@item.Answer</p>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="blog">
+        <div class="uk-container">
+            <h2 class="uk-text-center uk-h3 uk-text-bold">در <a asp-action="Blog" class="uk-button uk-button-text">وبلاگ پارس ام وی سی</a>  در مورد طراحی سایت اطلاعات بیشتری کسب کنید</h2>
+            <div class="uk-margin-medium-top uk-grid-medium uk-grid-match uk-child-width-1-1@s uk-child-width-1-3@m" data-uk-grid data-uk-scrollspy="cls: uk-animation-fade; target: .uk-card; delay: 200">
+
+                @foreach (var item in Model.Blog)
+                {
+                    <div>
+                        <div class="uk-card uk-card-default uk-box-shadow-large uk-box-shadow-hover-xlarge">
+                            <div class="uk-card-header">
+                                <div class="uk-grid-small uk-flex-middle" data-uk-grid>
+                                    <div class="uk-width-auto">
+                                        <img class="uk-border-rounded" alt="@item.Title" width="50" height="40" data-src="https://parsmvc.ir/img/blog/sm-@item.Image" data-uk-img>
+                                    </div>
+                                    <div class="uk-width-expand">
+                                        <h3 class="uk-h4 uk-text-bold">@item.Title</h3>
+                                        <p class="uk-text-meta uk-margin-remove-top">@(new PersianDateTime(item.Date).ToString("d MMMM yyyy"))</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="uk-card-body">
+                                <p>@item.Description</p>
+                            </div>
+                            <div class="uk-card-footer">
+                                <a asp-action="BlogDetail" asp-route-id="@item.Id" asp-route-title="@item.EncodedTitle" class="uk-button uk-button-text">ادامه مطلب</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+    <div id="sample" class="uk-position-relative" data-uk-scrollspy>
+        <div id="particles2" class="uk-position-absolute"></div>
+        <div class="uk-container uk-container-medium">
+            <h2 class="uk-text-center uk-text-bold"><span>جدید ترین نمونه کار ها</span></h2>
+            <h4 class="uk-text-center uk-margin-small-top uk-text-bold"><span>سامانه هایی که افتخار طراحی آن ها را داشته ایم</span></h4>
+            <div class="uk-margin-medium-top uk-grid-medium uk-child-width-1-1@s uk-child-width-1-3@m" data-uk-grid>
+
+                @foreach (var item in Model.Sample)
+                {
+                    <div>
+                        <div class="uk-card uk-card-default uk-box-shadow-large uk-box-shadow-hover-xlarge uk-overflow-hidden">
+                            <img data-src="https://parsmvc.ir/img/sample/@item.Id/@item.Banner" alt="@item.Title" data-uk-img />
+                            <a class="overlay uk-display-block" asp-action="SampleDetail" asp-route-route="@item.Route">
+                                <div class="uk-padding-small">
+                                    <div class="uk-grid-small" data-uk-grid>
+                                        <div class="uk-width-2-3">
+                                            <h5>@item.Title</h5>
+                                            <h6 class="uk-text-light">@item.Type</h6>
+                                        </div>
+                                        <div class="uk-width-1-3 uk-text-left">
+                                            <img class="uk-border-rounded" alt="@item.Title - logo" data-src="https://parsmvc.ir/img/sample/@item.Id/@item.Thumbnail" width="65" data-uk-img />
+                                        </div>
+                                    </div>
+                                    <div class="desc uk-flex uk-flex-middle">
+                                        <span class="uk-text-light">@item.Subtitle</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                }
+                
+            </div>
+        </div>
+    </div>
+    <div id="logo-slider">
+        <div class="uk-container">
+            <div class="uk-position-relative uk-light" tabindex="-1" data-uk-slider="pause-on-hover:false;autoplay:true;autoplay-interval:3000; easing: swing">
+                <ul class="uk-slider-items uk-child-width-1-2 uk-child-width-1-4@m uk-text-center" data-uk-grid>
+                    <li>
+                        <a href="#" target="_blank" class="uk-panel">
+                            <img width="120" height="120" data-src="/img/logoSlider/logo net.png" data-uk-img="target: !.uk-slider-items" alt=".net" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" class="uk-panel">
+                            <img width="120" height="120" data-src="/img/logoSlider/microsoft.png" data-uk-img="target: !.uk-slider-items" alt="microsoft" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" class="uk-panel">
+                            <img width="120" height="120" data-src="/img/logoSlider/logo sql.png" data-uk-img="target: !.uk-slider-items" alt="sql" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" class="uk-panel">
+                            <img width="120" height="120" data-src="/img/logoSlider/core.png" data-uk-img="target: !.uk-slider-items" alt=".net core" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" class="uk-panel">
+                            <img width="120" height="120" data-src="/img/logoSlider/logo visualStudio1.png" data-uk-img="target: !.uk-slider-items" alt="visual studio" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" class="uk-panel">
+                            <img width="120" height="120" data-src="/img/logoSlider/js.png" data-uk-img="target: !.uk-slider-items" alt="javascript" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" class="uk-panel">
+                            <img width="120" height="120" data-src="/img/logoSlider/firefox.png" data-uk-img="target: !.uk-slider-items" alt="firefox" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" class="uk-panel">
+                            <img width="120" height="120" data-src="/img/logoSlider/chrome.png" data-uk-img="target: !.uk-slider-items" alt="chrome" />
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <partial name="_NavbarSm" />
+
+    @{ ViewData["color"] = "light"; }
+    <partial name="_Footer" view-data="ViewData" />
+    <partial name="_LoginPartial" />
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/js/particles.min.js"></script>
+    <script src="~/js/type.js"></script>
+    <script src="~/lib/uikit/js/components/notification.min.js"></script>
+    <script src="~/js/index.min.js" asp-append-version="true"></script>
+    <script src="~/lib/uikit/js/components/slider.min.js"></script>
+    <script defer src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script defer src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script defer src="~/lib/uikit/js/uikit-icons.min.js"></script>
+    <script defer src="~/lib/uikit/js/components/tooltip.min.js"></script>
+</body>
+</html>

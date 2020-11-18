@@ -1,0 +1,112 @@
+﻿@model Comment
+@{
+    var commentDetail = (Comment)ViewData["CommentDetail"];
+    TimeSpan time = DateTime.Now - commentDetail.Date;
+    commentDetail.Text = commentDetail.Text.Replace("\n", "<br />");
+    commentDetail.Text = commentDetail.Text.Replace("\r\n", "<br />");
+}
+<div class="uk-modal-dialog uk-border-rounded uk-overflow-hidden">
+    <button class="uk-modal-close-default" type="button" uk-close></button>
+    <div class="uk-modal-header">
+        <h2 class="uk-modal-title">ارسال پاسخ</h2>
+    </div>
+    <div class="uk-modal-body">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+                <div>
+                    <h4>دیدگاهی برای پاسخ انتخاب کرده اید:</h4>
+                    <div class="uk-border-rounded uk-padding-small" data-uk-alert>
+                        <div class="uk-grid-small uk-grid-divider uk-flex-center uk-flex-middle" uk-grid>
+                            <div class="uk-width-1-1@s uk-width-auto@m uk-text-center">
+                                @if (string.IsNullOrEmpty(commentDetail.User.Avatar))
+                                {
+                                    <div class="uk-border-circle uk-box-shadow-medium comment-img"><i uk-icon="icon: user; ratio: 2"></i></div>
+                                }
+                                else
+                                {
+                                    <img class="uk-border-circle uk-box-shadow-medium comment-img" src="~/img/users/@commentDetail.User.Avatar" />
+                                }
+                            </div>
+                            <div class="uk-width-1-1@s uk-width-expand@m">
+                                <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+                                    <div class="comment-info">
+                                        <div class="uk-grid-small uk-child-width-auto uk-grid-divider uk-flex-center" uk-grid>
+                                            @if (string.IsNullOrWhiteSpace(commentDetail.User.Firstname))
+                                            {
+                                                <div><span>@commentDetail.User.Email</span></div>
+                                            }
+                                            else
+                                            {
+                                                <div><span>@commentDetail.User.Firstname @commentDetail.User.Lastname</span></div>
+                                            }
+                                            <div>
+                                                @if (time.TotalMinutes <= 60)
+                                                {
+                                                    <span>@time.TotalMinutes.ToString("0") دقیقه قبل</span>
+                                                }
+                                                else if (time.TotalHours <= 24)
+                                                {
+                                                    <span>@time.TotalHours.ToString("0") ساعت قبل</span>
+                                                }
+                                                else if (time.TotalDays <= 30)
+                                                {
+                                                    <span>@time.TotalDays.ToString("0") روز قبل</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>@((DateTime.Now.Year * 12 + DateTime.Now.Month) - (commentDetail.Date.Year * 12 + commentDetail.Date.Month)) ماه قبل</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div><p class="md">@Html.Raw(commentDetail.Text)</p></div>
+                                </div>
+                            </div>
+                            <div class="comment-score uk-width-1-1">
+                                <div class="uk-grid-small uk-child-width-1-2" data-uk-grid>
+                                    <div>
+                                        <div class="comment-like uk-display-inline-block pointer" data-uk-tooltip="title: موافقم; delay: 200; animation: uk-animation-scale-up; duration: 300" onclick="commentAction(this, @commentDetail.Id)">
+                                            <span class="comment-score-number">@commentDetail.CommentScore.Where(a => a.Type).Count()</span>
+                                            <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                        </div>
+                                        <div class="comment-dislike uk-display-inline-block pointer uk-text-danger" data-uk-tooltip="title: مخالفم; delay: 200; animation: uk-animation-scale-up; duration: 300" onclick="commentAction(this, @commentDetail.Id)">
+                                            <span class="comment-score-number">@commentDetail.CommentScore.Where(a => !a.Type).Count()</span>
+                                            <img src="/icon/like.svg" alt="Like" width="15" uk-svg />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form asp-action="ReplayComment" method="post" id="replay-form">
+                    <input asp-for="BlogId" value="@ViewBag.blogId" type="hidden" />
+                    <input asp-for="Parent" value="@commentDetail.Id" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="uk-text-danger"></div>
+                    <div class="uk-border-rounded uk-padding-small" data-uk-alert>
+                        <label class="uk-form-label">متن دیدگاه</label>
+                        <textarea asp-for="Text" rows="5" class="uk-textarea uk-border-rounded"></textarea>
+                        <div id="char-count2" class="xs"><span>0</span> / 1024</div>
+                        <span asp-validation-for="Text" class="uk-text-danger"></span>
+                    </div>
+                </form>
+            </div>
+        }
+        else
+        {
+            <div class="uk-border-rounded" data-uk-alert>
+                <h4>توجه</h4>
+                <p class="uk-margin-small-bottom sm">برای ارسال دیدگاهتان، باید در سایت <a asp-area="Identity" asp-page="/Account/Register" target="_blank">عـضو</a> باشید.</p>
+                <p class="no-margin sm">اگر قبلا در سایت عضو شده اید، میتوانید از <a asp-area="Identity" asp-page="/Account/Login" target="_blank">ایـنجا</a> وارد شوید.</p>
+            </div>
+        }
+    </div>
+    <div class="uk-modal-footer uk-text-center">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <button class="uk-button uk-button-primary uk-border-rounded" type="button" onclick="submitReplay()">ارسال پاسخ</button>
+        }
+        <button class="uk-button uk-button-default uk-border-rounded uk-modal-close" type="button">انصراف</button>
+    </div>
+</div>

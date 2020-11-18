@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <environment exclude="Development">
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-131314571-3"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', 'UA-131314571-3');
+        </script>
+    </environment>
+    <meta charset="utf-8" />
+    <meta name="language" content="FA-IR">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @RenderSection("Meta", true)
+    <partial name="_Favicons" />
+    <link href="~/lib/uikit/css/uikit-rtl.min.css" rel="stylesheet" />
+    <link href="~/css/theme.min.css" rel="stylesheet" asp-append-version="true" />
+    <script src="~/lib/uikit/js/uikit-core.min.js"></script>
+    @RenderSection("Links", false)
+    @*<environment exclude="Development">
+        <script type="text/javascript">!function () { function t() { var t = document.createElement("script"); t.type = "text/javascript", t.async = !0, localStorage.getItem("rayToken") ? t.src = "https://app.raychat.io/scripts/js/" + o + "?rid=" + localStorage.getItem("rayToken") + "&href=" + window.location.href : t.src = "https://app.raychat.io/scripts/js/" + o; var e = document.getElementsByTagName("script")[0]; e.parentNode.insertBefore(t, e) } var e = document, a = window, o = "1e9213ff-90f0-484a-b8f3-c744a0dd0a24"; "complete" == e.readyState ? t() : a.attachEvent ? a.attachEvent("onload", t) : a.addEventListener("load", t, !1) }();</script>
+    </environment>*@
+</head>
+<body>
+    <div id="top-section">
+        <div data-uk-sticky="show-on-up: true; animation: uk-animation-slide-top; sel-target: .uk-navbar-container; cls-active: uk-navbar-sticky; cls-inactive: uk-dark; top: 0; bottom: .top-section;" class="uk-sticky">
+            <nav class="uk-navbar-container uk-container uk-container-expand uk-navbar uk-dark" data-uk-navbar="align:right">
+                <div class="uk-navbar-right">
+                    <a class="uk-navbar-item uk-logo" href="/"><img src="~/img/logo/parsmvc-color.png" alt="parsmvc" /></a>
+                </div>
+                <div class="uk-navbar-left">
+                    <ul class="uk-navbar-nav uk-visible@m">
+                        <li><a asp-action="Blog" asp-controller="Home" class="uk-button uk-button-text">بلاگ</a></li>
+                        <li><a asp-action="Samples" asp-controller="Home" class="uk-button uk-button-text">نمونه کار ها</a></li>
+                        <li><a asp-action="About" asp-controller="Home" class="uk-button uk-button-text" aria-expanded="false">درباره ما</a></li>
+                        <li><a asp-action="Contact" asp-controller="Home" class="uk-button uk-button-text">تماس با ما</a></li>
+                    </ul>
+                    <div id="user-toggle" class="uk-navbar-item uk-position-relative">
+                        <partial name="_IsOnline" />
+                        <a uk-icon="icon: users; ratio: 1.1" href="#auth-modal" data-uk-toggle></a>
+                    </div>
+                    <div class="uk-navbar-item">
+                        <a asp-action="EstimatePrice" asp-controller="Home" class="uk-button uk-button-primary uk-border-pill uk-margin-small-right font uk-visible@m">تخمین هزینه</a>
+                        <a class="uk-navbar-toggle uk-hidden@m" href="#small-menu" data-uk-toggle>
+                            <span uk-icon="icon:menu;ratio:2"></span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    @RenderBody()
+
+    <partial name="_NavbarSm" />
+
+    @{ ViewData["color"] = "dark"; }
+    <partial name="_Footer" view-data="ViewData" />
+    <partial name="_LoginPartial" />
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/js/particles.min.js"></script>
+    <script src="~/js/type.js"></script>
+    <script src="~/js/main.min.js"></script>
+    <script src="~/lib/uikit/js/components/notification.min.js"></script>
+    @if (TempData["msg"] != null)
+    {
+        string msg = (string)TempData["msg"];
+        string[] m = msg.Split('|');
+        <script>
+            UIkit.notification({
+                message: '@m[0]',
+                status: '@m[1]',
+                pos: 'bottom-left',
+                timeout: 15000
+            });
+        </script>
+    }
+    @RenderSection("Scripts", required: false)
+    <script defer src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script defer src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script defer src="~/lib/uikit/js/uikit-icons.min.js"></script>
+    <script defer src="~/lib/uikit/js/components/tooltip.min.js"></script>
+    <partial name="_Preloader" />
+</body>
+</html>

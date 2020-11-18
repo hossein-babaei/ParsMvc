@@ -1,0 +1,127 @@
+﻿@model Samples
+
+@{
+    ViewData["pageId"] = 9;
+    ViewData["Title"] = "ویرایش نمونه کار";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var types = (List<SampleType>)ViewData["types"];
+}
+@section Scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="~/lib/ckeditor/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('ProjectDescription', {
+            customConfig: '/lib/ckeditor/Config.js'
+        });
+    </script>
+}
+<div class="uk-grid-collapse uk-child-width-1-1@s uk-margin-bottom" uk-grid>
+    <div class="uk-width-auto@m">
+        <ul class="uk-breadcrumb">
+            <li><a asp-action="Index" asp-controller="Admin">داشبورد</a></li>
+            <li><a asp-action="Samples" asp-controller="Admin">مدیریت نمونه کارها</a></li>
+            <li><span>@ViewData["Title"]</span></li>
+        </ul>
+    </div>
+    <div class="uk-width-expand@m uk-flex uk-flex-left">
+        <a class="uk-button uk-button-secondary" asp-action="Samples">بازگشت</a>
+    </div>
+</div>
+<form id="create-form" asp-action="EditSample" asp-controller="Admin" method="post" enctype="multipart/form-data">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="Thumbnail" type="hidden" />
+    <input asp-for="Banner" type="hidden" />
+    <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+        <div>
+            <div class="box">
+                <div asp-validation-summary="ModelOnly" class="uk-text-danger"></div>
+                <div class="uk-grid-small uk-child-width-1-1@s uk-child-width-1-2@m" uk-grid>
+                    <div class="uk-width-1-3@m">
+                        <label asp-for="Sort" class="uk-form-label"></label>
+                        <input asp-for="Sort" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="Sort" class="uk-text-danger"></span>
+                    </div>
+                    <div class="uk-width-1-3@m">
+                        <label asp-for="Route" class="uk-form-label"></label>
+                        <input asp-for="Route" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="Route" class="uk-text-danger"></span>
+                    </div>
+                    <div class="uk-width-1-3@m">
+                        <label asp-for="JobTime" class="uk-form-label"></label>
+                        <input asp-for="JobTime" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="JobTime" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="TypeId" class="uk-form-label"></label>
+                        <select asp-for="TypeId" class="uk-select uk-border-rounded">
+                            @foreach (var item in types)
+                            {
+                                <!option value="@item.Id" @if (item.Id.Equals(Model.TypeId)) { <text> selected="selected" </text> }>@item.Title</!option>
+                            }
+                        </select>
+                        <span asp-validation-for="TypeId" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Title" class="uk-form-label"></label>
+                        <input asp-for="Title" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="Title" class="uk-text-danger"></span>
+                    </div>
+                    <div class="uk-width-1-1">
+                        <label asp-for="Subtitle" class="uk-form-label"></label>
+                        <input asp-for="Subtitle" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="Subtitle" class="uk-text-danger"></span>
+                    </div>
+                    <div class="uk-width-1-1">
+                        <label asp-for="Skills" class="uk-form-label"></label>
+                        <input asp-for="Skills" class="uk-input uk-border-rounded" placeholder="با دو عدد کاما (,,) جدا شوند" />
+                        <span asp-validation-for="Skills" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="DesignerName" class="uk-form-label"></label>
+                        <input asp-for="DesignerName" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="DesignerName" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="CustomerName" class="uk-form-label"></label>
+                        <input asp-for="CustomerName" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="CustomerName" class="uk-text-danger"></span>
+                    </div>
+                    <div class="uk-width-1-1 uk-text-center">
+                        <div class="uk-margin-top">
+                            <div><label class="uk-form-label">تصویر شاخص (اندازه مناسب W: 65px * H: 65px)</label></div>
+                            <div uk-form-custom="target: true">
+                                <a class="uk-form-icon uk-form-icon-flip" href="" uk-icon="icon: image"></a>
+                                <input name="thumbImage" accept=".jpg,.png" type="file" id="thumbImage">
+                                <input class="uk-input uk-form-width-large uk-form-small" type="text" placeholder="انتخاب کنید ..." disabled>
+                            </div>
+                        </div>
+                        <span class="uk-text-danger field-validation-error" data-valmsg-for="thumbImage" data-valmsg-replace="true"></span>
+                    </div>
+                    <div class="uk-width-1-1 uk-text-center">
+                        <div class="uk-margin-top">
+                            <div><label class="uk-form-label">تصویر بنر (اندازه مناسب W: 600px * H: 500px)</label></div>
+                            <div uk-form-custom="target: true">
+                                <a class="uk-form-icon uk-form-icon-flip" href="" uk-icon="icon: image"></a>
+                                <input name="bannerImage" accept=".jpg,.png" type="file" id="bannerImage">
+                                <input class="uk-input uk-form-width-large uk-form-small" type="text" placeholder="انتخاب کنید ..." disabled>
+                            </div>
+                        </div>
+                        <span class="uk-text-danger field-validation-error" data-valmsg-for="bannerImage" data-valmsg-replace="true"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="box">
+                <label asp-for="ProjectDescription" class="uk-form-label"></label>
+                <textarea asp-for="ProjectDescription" class="uk-input uk-border-rounded"></textarea>
+                <span asp-validation-for="ProjectDescription" class="uk-text-danger"></span>
+            </div>
+        </div>
+        <div>
+            <div class="box uk-text-center">
+                <button type="submit" class="uk-button uk-button-primary">ثبت اطلاعات</button>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,197 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+
+@{
+    string type = ViewBag.type;
+    if (string.IsNullOrWhiteSpace(type))
+    {
+        type = "comments";
+    }
+    var userInfo = (ApplicationUser)ViewData["UserInfo"];
+    var data = ViewBag.data as IPagedList<PMVC.Models.ViewModels.ProfileVM>;
+}
+@section Meta{
+    <meta name="description" content="@userInfo.Firstname @userInfo.Lastname - پروفایل - ParsMVC" />
+    <title>@userInfo.Firstname @userInfo.Lastname - پروفایل - ParsMVC</title>
+    @if (data.HasPreviousPage && !data.IsFirstPage)
+    {
+        <link rel="prev" href="https://parsmvc.ir/profile/@userInfo.UserName.ToLower()/@type/@(data.PageNumber - 1)" />
+    }
+    @if (data.HasNextPage && !data.IsLastPage)
+    {
+        <link rel="next" href="https://parsmvc.ir/profile/@userInfo.UserName.ToLower()/@type/@(data.PageNumber + 1)" />
+    }
+    <link rel="canonical" href="https://parsmvc.ir/profile/@userInfo.UserName.ToLower()/@type/@data.PageNumber" />
+}
+@section Links{
+    <link href="~/css/profile.min.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/fontawesome/css/all.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script>
+        UIkit.util.on('.uk-switcher', 'beforeshow', function (e) {
+            $('#preloader').fadeIn();
+            //get index of tab
+            var index = UIkit.util.index(e.target);
+            var url = '@Url.Action("IndexPartial", new { id = userInfo.Email, type = "posts" })';
+            if (index == 0) {
+                url = '@Url.Action("IndexPartial", new { id = userInfo.Email, type = "comments" })';
+            }
+            $.post(url, {}, function (r) {
+                if (index == 0) {
+                    $('#comments').html(r);
+                } else {
+                    $('#posts').html(r);
+                }
+            }, 'html').then(function () {
+                $('#preloader').fadeOut();
+            });
+        });
+    </script>
+}
+<div class="pg-head uk-light">
+    <div class="uk-flex uk-flex-center">
+        <h2 class="uk-text-bold">پروفایل @userInfo.Firstname @userInfo.Lastname</h2>
+    </div>
+    <ul class="uk-breadcrumb uk-position-absolute">
+        <li><a asp-action="index" asp-controller="home"><span data-uk-icon="icon:home; ratio:0.9"></span>خانه</a></li>
+        <li><span>پروفایل</span></li>
+    </ul>
+    <div id="particles"></div>
+</div>
+<div class="uk-container uk-container-small uk-margin-medium-top uk-margin-medium-bottom">
+    <div class="box uk-margin-bottom">
+        <h3 class="uk-text-center uk-margin-remove">فعالیت های اخیر</h3>
+    </div>
+    <div class="box uk-margin-bottom">
+        <div>
+            <ul class="uk-child-width-expand" data-uk-tab="swiping: false">
+                <li @if (string.IsNullOrWhiteSpace(type) || type.Equals("comments")) { <text> class="uk-active" </text> }><a href="#">دیدگاه ها</a></li>
+                <li @if (!string.IsNullOrWhiteSpace(type) && type.Equals("posts")) { <text> class="uk-active" </text> }><a href="#">پست ها</a></li>
+            </ul>
+            <ul class="uk-switcher uk-margin">
+                <li id="comments">
+                    @if (string.IsNullOrWhiteSpace(type) || type.Equals("comments"))
+                    {
+                        if (data.Any())
+                        {
+                            <div class="uk-grid-match uk-child-width-1-1 uk-child-width-1-2@m" data-uk-grid>
+                                @foreach (var item in data)
+                                {
+                                    TimeSpan time = DateTime.Now - item.Date;
+                                    <div>
+                                        <div class="uk-card uk-card-default blog-card uk-border-rounded uk-overflow-hidden uk-box-shadow-large uk-box-shadow-hover-xlarge">
+                                            <div class="uk-card-body">
+                                                <div>
+                                                    @if (time.TotalMinutes <= 60)
+                                                    {
+                                                        <span>@time.TotalMinutes.ToString("0") دقیقه قبل</span>
+                                                    }
+                                                    else if (time.TotalHours <= 24)
+                                                    {
+                                                        <span>@time.TotalHours.ToString("0") ساعت قبل</span>
+                                                    }
+                                                    else if (time.TotalDays <= 30)
+                                                    {
+                                                        <span>@time.TotalDays.ToString("0") روز قبل</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>@((DateTime.Now.Year * 12 + DateTime.Now.Month) - (item.Date.Year * 12 + item.Date.Month)) ماه قبل</span>
+                                                    }
+                                                    <span> در </span>
+                                                    <a href="@item.Href" target="_blank">@item.Title</a>
+                                                    <span> دیدگاهی ارسال کرد.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                @if (data.PageCount > 1)
+                                {
+                                    <div class="uk-width-1-1">
+                                        <div class="uk-text-center uk-box-shadow-large uk-border-rounded uk-padding-small" dir="ltr">
+                                            @Html.PagedListPager(data, page => Url.Action("Index", new { id = userInfo.UserName.ToLower(), type = "comments", p = page }))
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="uk-margin-medium-top uk-margin-medium-bottom">
+                                <div class="uk-grid-large uk-text-center uk-child-width-1-1" uk-grid>
+                                    <div><i class="fas fa-4x fa-exclamation-triangle uk-text-danger"></i></div>
+                                    <div>
+                                        <h2>موردی برای نمایش وجود ندارد.</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </li>
+                <li id="posts">
+
+                    @if (!string.IsNullOrWhiteSpace(type) && type.Equals("posts"))
+                    {
+                        if (data.Any())
+                        {
+                            <div class="uk-grid-match uk-child-width-1-1 uk-child-width-1-2@m" data-uk-grid>
+                                @foreach (var item in data)
+                                {
+                                    TimeSpan time = DateTime.Now - item.Date;
+                                    <div>
+                                        <div class="uk-card uk-card-default blog-card uk-border-rounded uk-overflow-hidden uk-box-shadow-large uk-box-shadow-hover-xlarge">
+                                            <div class="uk-card-body">
+                                                <div>
+                                                    @if (time.TotalMinutes <= 60)
+                                                    {
+                                                        <span>@time.TotalMinutes.ToString("0") دقیقه قبل</span>
+                                                    }
+                                                    else if (time.TotalHours <= 24)
+                                                    {
+                                                        <span>@time.TotalHours.ToString("0") ساعت قبل</span>
+                                                    }
+                                                    else if (time.TotalDays <= 30)
+                                                    {
+                                                        <span>@time.TotalDays.ToString("0") روز قبل</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>@((DateTime.Now.Year * 12 + DateTime.Now.Month) - (item.Date.Year * 12 + item.Date.Month)) ماه قبل</span>
+                                                    }
+                                                    <span> پستی در وبلاگ با نام </span>
+                                                    <a href="@item.Href" target="_blank">@item.Title</a>
+                                                    <span> را نوشت.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                @if (data.PageCount > 1)
+                                {
+                                    <div class="uk-width-1-1">
+                                        <div class="uk-text-center uk-box-shadow-large uk-border-rounded uk-padding-small" dir="ltr">
+                                            @Html.PagedListPager(data, page => Url.Action("Index", new { id = userInfo.UserName.ToLower(), type = "posts", p = page }))
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="uk-margin-medium-top uk-margin-medium-bottom">
+                                <div class="uk-grid-large uk-text-center uk-child-width-1-1" uk-grid>
+                                    <div><i class="fas fa-4x fa-exclamation-triangle uk-text-danger"></i></div>
+                                    <div>
+                                        <h2>موردی برای نمایش وجود ندارد.</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

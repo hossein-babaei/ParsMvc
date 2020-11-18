@@ -1,0 +1,69 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Page"] = "Login";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+@section Meta{
+    <meta name="description" content="ورود به حساب کاربری در پارس ام وی سی" />
+    <title>ورود به حساب کاربری</title>
+    <link rel="canonical" href="https://parsmvc.ir/identity/account/login" />
+}
+<form id="account" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="uk-grid-small uk-child-width-1-1 uk-light" data-uk-grid>
+        <div>
+            <input dir="ltr" asp-for="Input.Email" class="uk-input uk-border-rounded" autocomplete="off" placeholder="@Html.DisplayNameFor(a => a.Input.Email)" />
+            <span asp-validation-for="Input.Email" class="uk-text-danger"></span>
+        </div>
+        <div>
+            <input dir="ltr" asp-for="Input.Password" class="uk-input uk-border-rounded" autocomplete="off" placeholder="@Html.DisplayNameFor(a => a.Input.Password)" />
+            <span asp-validation-for="Input.Password" class="uk-text-danger"></span>
+        </div>
+        <div>
+            <label><input asp-for="Input.RememberMe" class="uk-checkbox uk-border-rounded" type="checkbox" checked>&emsp;@Html.DisplayNameFor(a => a.Input.RememberMe)</label>
+        </div>
+        <div>
+            <button class="uk-button uk-button-default uk-border-rounded">ورود</button>
+        </div>
+    </div>
+</form>
+<div class="form-attachment">
+    <div class="uk-grid-small uk-child-width-1-1 uk-light" data-uk-grid>
+        <div>
+            <span>کلمه عبور خود را به یاد ندارید؟ <a class="uk-button uk-button-text uk-text-bold" asp-page="./ForgotPassword">بازیابی</a> کنید.</span>
+        </div>
+        <div>
+            <span>حساب کاربری ندارید؟ همین حالا می توانید <a class="uk-button uk-button-text uk-text-bold" asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">ایـجاد</a> کنید.</span>
+        </div>
+    </div>
+</div>
+@*<section>
+        <h4>Use another service to log in.</h4>
+        <hr />
+        @{
+            if ((Model.ExternalLogins?.Count ?? 0) == 0)
+            {
+                <div>
+                    <p>
+                        There are no external authentication services configured. See <a href="https://go.microsoft.com/fwlink/?LinkID=532715">this article</a>
+                        for details on setting up this ASP.NET application to support logging in via external services.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                    <div>
+                        <p>
+                            @foreach (var provider in Model.ExternalLogins)
+                            {
+                                <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                            }
+                        </p>
+                    </div>
+                </form>
+            }
+        }
+    </section>*@
